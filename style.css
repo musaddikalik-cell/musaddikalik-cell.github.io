@@ -159,3 +159,24 @@ nav .btn{padding:0 14px}
 .win .body{grid-template-columns:1fr}
 .win label:nth-of-type(n+3){display:none}
 }
+/* Garage Manager app window */
+.gm{display:grid;grid-template-columns:128px 1fr;background:#f3f5f9}
+.gm .side{background:#14213d;color:#cfd6e4;padding:16px 0}
+.gm .side b{display:block;color:#fff;padding:0 14px 12px}
+.gm .side span{display:block;padding:7px 14px;border-left:3px solid transparent}
+.gm .side .on{background:#1d2d50;color:#fff;border-color:#f57c00}
+.gm .main{padding:16px;min-width:0}
+.gm .top{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600}
+.gm .top i{font-style:normal;line-height:1;font-size:12px;background:#b85600;color:#fff;padding:8px 10px;border-radius:5px}
+.gm .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.gm .kpi div,.gm .job{background:#fff;border:1px solid #dde2ea;border-radius:6px;padding:10px}
+.gm .kpi b{display:block;font-size:17px;margin-top:3px;white-space:nowrap}
+.gm .kpi div,.gm .job small{color:#56617a;font-size:12px}
+.gm .kpi b{color:var(--ink)}
+.gm .job{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px}
+.gm .job small{display:block}
+.gm .job em{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#e3eefb;color:#1d4e80}
+.gm .job .ok{background:#dcf3e5;color:#1e6b3f}
+.gm .job .wt{background:#fdf2d6;color:#7a5200}
+@media(max-width:600px){.gm{grid-template-columns:1fr}.gm .side{display:none}}
+.deep .steps p{color:#c6dad7}.deep .steps li{border-color:#ffffff40}
