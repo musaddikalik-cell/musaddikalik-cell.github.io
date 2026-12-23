@@ -17,6 +17,26 @@ $$('[data-tel]').forEach(e => { e.href = 'tel:' + PHONE.replace(/\s/g, ''); e.te
 $$('[data-price]').forEach(e => e.textContent = PRICE);
 $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 
+/* Phone menu: three-line button */
+const nav = document.querySelector('nav'), links = nav && nav.querySelector('.links');
+if (links) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'burger'; b.innerHTML = '<i></i><i></i><i></i>';
+  const set = open => {
+    nav.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const chat = document.createElement('a');
+  chat.className = 'btn chat'; chat.textContent = 'Message us on WhatsApp';
+  chat.href = 'https://wa.me/' + WHATSAPP; chat.target = '_blank'; chat.rel = 'noopener';
+  links.append(chat); links.before(b); nav.classList.add('menu'); set(false);
+  b.addEventListener('click', () => set(!nav.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); b.focus(); } });
+}
+
 /* Engraved star: the line pattern printed on cheques, drawn around our logo star */
 function curve(r) {
   let d = '';

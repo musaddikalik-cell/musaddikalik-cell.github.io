@@ -192,7 +192,7 @@ nav .wrap{height:80px}
 .links{gap:0}
 .links a:not(.btn){color:#c3cfca;font-weight:500;font-size:15px;padding:11px 18px;background:#17211d;border:solid #2a3631;border-width:1px 0}
 .links a:not(.btn):first-child{border-left-width:1px;border-radius:99px 0 0 99px;padding-left:24px}
-.links a:nth-last-child(2){border-right-width:1px;border-radius:0 99px 99px 0;padding-right:24px}
+.links a:not(.btn):has(+ .btn){border-right-width:1px;border-radius:0 99px 99px 0;padding-right:24px}
 .links a:not(.btn):hover{color:#fff;text-decoration:none}
 .links .btn{margin-left:28px}
 .btn{border-radius:99px;min-height:46px;padding:0 24px;font-size:15px}
@@ -295,3 +295,22 @@ summary{font-size:17px}
 .tiles,.why{grid-template-columns:1fr}
 .end{padding:52px 20px;border-radius:28px}
 }
+/* phone menu */
+.burger,.links .chat{display:none}
+@media(max-width:900px){
+nav.menu .burger{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #55635d;background:#2a3531;cursor:pointer}
+.burger:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.burger i{grid-area:1/1;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.burger i:nth-child(1){transform:translateY(-6px)}
+.burger i:nth-child(3){transform:translateY(6px)}
+.open .burger i:nth-child(1){transform:rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:rotate(-45deg)}
+nav.menu .links{display:none}
+nav.menu.open .links{display:block;position:absolute;left:0;right:0;top:100%;background:#0a1511;padding:12px 20px 24px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 24px 40px -16px #000a}
+nav.menu.open .links a:not(.chat),nav.menu.open .links a:not(.chat):hover{display:block;margin:0;padding:13px 16px;min-height:0;border:0;border-radius:10px;background:none;color:#fff;font-size:17px;font-weight:500;text-align:left}
+nav.menu.open .links a:not(.chat):hover{background:#17211d}
+nav.menu.open .links .chat{display:flex;margin:14px 0 0;min-height:50px;font-size:17px;position:relative}
+nav.menu.open .links .chat:before{content:"";position:absolute;left:0;right:0;top:-10px;border-top:1px solid #2a3631}
+}
+@media(prefers-reduced-motion:reduce){.burger i{transition:none}}
