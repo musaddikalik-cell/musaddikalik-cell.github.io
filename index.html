@@ -7,10 +7,10 @@
 <meta name="description" content="Tech Nova Solutions is a software company in the GCC. We make business apps, custom Windows and web software, and company websites.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body class="hp">
 <nav>
  <div class="wrap">
   <a class="logo" href="#"><img src="logo.svg" alt="">Tech Nova Solutions</a>
@@ -18,118 +18,146 @@
  </div>
 </nav>
 
-<header class="hero home">
- <div class="nova" aria-hidden="true"></div>
+<header class="hero top">
  <div class="wrap">
-  <h1>Software built for business</h1>
-  <p class="lead">We build Windows and web apps that take the slow, manual work out of your day, and design websites for companies across the GCC.</p>
-  <div class="cta"><a class="btn" href="#products">See our products</a><a class="btn line" href="#custom">Get custom software</a></div>
+  <div>
+   <h1>Software built for business</h1>
+   <p class="lead">We build Windows and web apps that take the slow, manual work out of your day, and design websites for companies across the GCC.</p>
+   <div class="cta"><a class="btn" href="#products">See our products</a><a class="btn line" href="#custom">Get custom software</a></div>
+  </div>
+  <div class="show" role="img" aria-label="A GulfCheque cheque and the Garage Manager dashboard">
+   <div class="slip">
+    <div class="r"><span><b>GulfCheque</b><small>Cheque printing for GCC banks</small></span><span>23-12-2026</span></div>
+    <hr>
+    <div class="r"><span><small>Pay to</small><b>Al Noor Trading</b></span><span class="amt">AED 12,500.00</span></div>
+    <div class="say">Twelve Thousand Five Hundred UAE Dirhams Only</div>
+    <small>Prints on any office printer</small>
+   </div>
+   <div class="mini">
+    <b>Garage Manager</b>
+    <div class="k"><div><b>3</b>Active jobs</div><div><b>1</b>Ready for pickup</div><div><b>AED 845</b>Collected</div></div>
+   </div>
+  </div>
  </div>
 </header>
 
-<section id="products">
+<section class="trio">
  <div class="wrap">
-  <div class="head"><h2>Our products</h2><p>Ready-made apps for everyday business tasks. Try them free before you decide.</p></div>
-  <div class="split" style="margin-bottom:72px">
-   <div><h3 style="font-size:32px;margin-bottom:12px">GulfCheque</h3><p>Prints bank cheques on any office printer, one at a time or in bulk, with the amount in words in English and Arabic. For Windows 10 and 11.</p><div class="cta"><a class="btn" href="gulfcheque/">Explore</a><a class="btn line" data-dl href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/v1.0.0/GulfCheque-Setup-1.0.exe">Free trial</a></div></div>
-  <div class="win" role="img" aria-label="GulfCheque app with a cheque ready to print">
-   <div class="bar"><img src="gulfcheque/logo.svg" alt=""><span>GulfCheque<small>Cheque printing for GCC banks</small></span></div>
-   <div class="tabs"><span class="on">Single cheque</span><span>Multiple cheques</span><span>Bank alignment</span><span>Settings</span></div>
-   <div class="body">
-    <div class="pane">
-     <label>Country<b>United Arab Emirates</b></label>
-     <label>Pay to<b>Al Noor Trading</b></label>
-     <label>Date<b>23-12-2026</b></label>
-     <label>Amount (AED)<b>12,500.00</b></label>
-     <span class="go">Print cheque</span>
-    </div>
-    <div class="pane">
-     <strong>Preview</strong>
-     <div class="chq"><div class="d">23-12-2026</div><div>Al Noor Trading</div><div>Twelve Thousand Five Hundred UAE Dirhams Only</div><div class="a">12,500.00</div></div>
-     <p>Words fill in automatically.</p>
-    </div>
-   </div>
-  </div>
-  </div>
-  <div class="split" style="margin-bottom:72px">
-   <div><h3 style="font-size:32px;margin-bottom:12px">Garage Manager</h3><p>Runs your workshop from one screen: job cards, vehicles, appointments, spare parts, invoices and accounts. For Windows 10 and 11.</p><div class="cta"><a class="btn" href="garage-manager/">Explore</a><a class="btn line" href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/garage-manager-v1.3.0/Garage-Manager-Setup-1.3.0.exe">Free trial</a></div></div>
-  <div class="win gm" role="img" aria-label="Garage Manager dashboard with active jobs, vehicles ready for pickup and money collected">
-   <div class="side"><b>Al Waha Auto Care</b><span class="on">Dashboard</span><span>Job Cards</span><span>Vehicles</span><span>Invoices</span><span>Inventory</span><span>Accounting</span></div>
-   <div class="main">
-    <div class="top">Dashboard<i>+ New Job Card</i></div>
-    <div class="kpi"><div>Active jobs<b>3</b></div><div>Ready for pickup<b>1</b></div><div>Collected<b>AED 845</b></div></div>
-    <div class="job"><span>Nissan Patrol 2019<small>JC-1002, brake pads</small></span><em class="ok">Completed</em></div>
-    <div class="job"><span>Lexus LX 570 2020<small>JC-1004, battery test</small></span><em class="wt">Waiting Parts</em></div>
-    <div class="job"><span>Toyota Camry 2018<small>JC-1003, AC gas refill</small></span><em>In Progress</em></div>
-   </div>
-  </div>
-  </div>
-  <div class="item">
-   <div class="own" aria-hidden="true">+</div>
-   <div><h3>Your own app</h3><p>Need something that isn't here? We build it for your company, and more ready-made apps are on the way.</p></div>
-   <div class="buy"><div class="cta"><a class="btn line" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a quote</a></div></div>
-  </div>
+  <div><b>Windows 10 and 11</b>Ready-made desktop apps, free to try</div>
+  <div><b>Your data stays yours</b>Our apps keep it on your own computer</div>
+  <div><b>One working day</b>Our usual reply time, from the people who build the apps</div>
  </div>
 </section>
 
-<section id="custom" class="deep">
+<section id="products">
  <div class="wrap split">
   <div>
-   <h2>Custom software, built around your work</h2>
-   <p style="margin-top:22px">If your team still runs on paper, spreadsheets and retyping, tell us where the time goes. We build a Windows or web app for that job.</p>
-   <div class="cta"><a class="btn gold" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a quote</a></div>
+   <h2>GulfCheque prints your bank cheques</h2>
+   <p class="lead">Fill in the payee and amount once. GulfCheque prints the cheque in place, for GCC banks.</p>
+   <ul class="ticks">
+    <li>One cheque or a whole batch, on any office printer</li>
+    <li>Amount in words in English and Arabic</li>
+    <li>Pay once per computer, with no yearly renewal</li>
+   </ul>
+   <div class="cta"><a class="btn gold" data-dl href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/v1.0.0/GulfCheque-Setup-1.0.exe">Download free trial</a><a class="btn line" href="gulfcheque/">Explore GulfCheque</a></div>
   </div>
-  <ul class="facts">
-   <li>Registers, forms and approvals</li>
-   <li>Reports and dashboards</li>
-   <li>Automation of repeated tasks</li>
-   <li>CRM, HR and e-signature tools connected</li>
-  </ul>
+  <div class="box demo">
+   <form class="try">
+    <label>Pay to<input value="Al Noor Trading" maxlength="40"></label>
+    <label>Amount<input type="number" value="12500" min="0" max="999999999" step="any"></label>
+    <label>Currency<select><option>AED</option><option>SAR</option><option>KWD</option><option>BHD</option><option>OMR</option></select></label>
+   </form>
+   <div class="out">
+    <div class="r"><span><small>Pay to</small><b id="c-payee">Al Noor Trading</b></span><span class="amt" id="c-amt">12,500.00</span></div>
+    <div class="say" id="c-words">Twelve Thousand Five Hundred UAE Dirhams Only</div>
+   </div>
+   <p class="note">Try it: change the details and the words fill in.</p>
+  </div>
  </div>
 </section>
 
-<section id="websites">
+<section id="custom" style="padding-top:0">
  <div class="wrap">
-  <div class="head"><h2>Website design</h2><p>A website that explains what you do and makes it easy for customers to reach you.</p></div>
-  <dl class="rows">
-   <div><dt>New company websites</dt><dd>Designed around your business, with your services, products and contact details, and easy to use on phones and computers.</dd></div>
-   <div><dt>Website redesign</dt><dd>A fresh, modern look for the site you already have, with clearer pages and wording.</dd></div>
-   <div><dt>Domain and launch</dt><dd>We help you choose a domain name, connect it and put your site online.</dd></div>
-  </dl>
-  <div class="cta"><a class="btn" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20website.">Ask for a website quote</a></div>
+  <div class="duo">
+   <div class="box">
+    <h3>Garage Manager</h3>
+    <p>Runs your workshop from one screen: job cards, vehicles, appointments, spare parts, invoices and accounts. For Windows 10 and 11.</p>
+    <div class="win gm" role="img" aria-label="Garage Manager dashboard with active jobs, vehicles ready for pickup and money collected">
+     <div class="side"><b>Al Waha Auto</b><span class="on">Dashboard</span><span>Job Cards</span><span>Vehicles</span><span>Invoices</span><span>Inventory</span></div>
+     <div class="main">
+      <div class="top">Dashboard<i>+ New Job Card</i></div>
+      <div class="kpi"><div>Active<b>3</b></div><div>Ready<b>1</b></div><div>Collected<b>AED 845</b></div></div>
+      <div class="job"><span>Nissan Patrol 2019<small>JC-1002, brake pads</small></span><em class="ok">Completed</em></div>
+      <div class="job"><span>Lexus LX 570 2020<small>JC-1004, battery test</small></span><em class="wt">Waiting Parts</em></div>
+     </div>
+    </div>
+    <div class="cta"><a class="btn" href="garage-manager/">Explore</a><a class="btn line" href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/garage-manager-v1.3.0/Garage-Manager-Setup-1.3.0.exe">Download free trial</a></div>
+   </div>
+   <div class="box">
+    <h3>Custom software, built around your work</h3>
+    <p>If your team still runs on paper, spreadsheets and retyping, tell us where the time goes. We build a Windows or web app for that job.</p>
+    <div class="tiles">
+     <div><b>Registers, forms and approvals</b>Replace paper logs and sign-off sheets.</div>
+     <div><b>Reports and dashboards</b>See the numbers without rebuilding spreadsheets.</div>
+     <div><b>Automation of repeated tasks</b>Cut out retyping and routine data entry.</div>
+     <div><b>CRM, HR and e-signature tools connected</b>Bring the tools you already use together.</div>
+    </div>
+    <div class="cta"><a class="btn" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a software quote</a></div>
+   </div>
+  </div>
+  <div class="box web" id="websites">
+   <div>
+    <h2>A website that explains what you do</h2>
+    <dl>
+     <div><dt>New company websites</dt><dd>Your services, products and contact details, easy to use on phones and computers.</dd></div>
+     <div><dt>Website redesign</dt><dd>A fresh, modern look for the site you already have, with clearer pages and wording.</dd></div>
+     <div><dt>Domain and launch</dt><dd>We help you choose a domain name, connect it and put your site online.</dd></div>
+    </dl>
+    <div class="cta"><a class="btn gold" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20website.">Ask for a website quote</a></div>
+   </div>
+   <div class="own2">
+    <h3>Your own app</h3>
+    <p>Need something that isn't here? We build it for your company, and more ready-made apps are on the way.</p>
+    <div class="cta"><a class="btn gold" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a quote</a></div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section id="about" class="paper">
+<section id="about" style="padding-top:0">
  <div class="wrap split">
   <div>
    <h2>Built from real office work</h2>
    <p class="lead">Tech Nova Solutions makes software for businesses in the GCC. Every app we sell started as a fix for a real problem in a real office.</p>
   </div>
-  <ul class="facts">
-   <li>Made for GCC businesses</li>
-   <li>Simple to install and use</li>
-   <li>Your data stays on your own computers</li>
-   <li>Direct support from the people who build the software</li>
-  </ul>
+  <div class="why">
+   <div><b>Made for GCC businesses</b>Regional currencies and bank cheques.</div>
+   <div><b>Simple to install and use</b>Download, install and start your trial.</div>
+   <div><b>Your data stays with you</b>Our apps keep it on your own computers.</div>
+   <div><b>Direct support</b>Talk to the people who build the software.</div>
+  </div>
  </div>
 </section>
 
-<section id="contact">
- <div class="wrap contact">
-  <div>
+<section id="contact" style="padding-top:0">
+ <div class="wrap">
+  <div class="end">
    <h2>Tell us what slows your team down</h2>
-   <p class="lead">Ask about our apps, custom software or a new website. We usually reply within one working day.</p>
-  </div>
-  <div>
-   <a class="num" data-tel href="tel:+918848115590">+91 88481 15590</a>
-   <div class="cta"><a class="btn" data-wa href="https://wa.me/918848115590">Message us on WhatsApp</a></div>
+   <p>Ask about our apps, custom software or a new website. We usually reply within one working day.</p>
+   <div class="chips"><a href="https://wa.me/918848115590?text=Hello%2C%20I%20have%20a%20question%20about%20GulfCheque.">GulfCheque</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20have%20a%20question%20about%20Garage%20Manager.">Garage Manager</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Custom software</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20website.">Website design</a></div>
+   <div class="cta"><a class="btn gold" data-wa href="https://wa.me/918848115590">Message us on WhatsApp</a></div>
+   <a data-tel href="tel:+918848115590">+91 88481 15590</a>
   </div>
  </div>
 </section>
 
-<footer>
- <div class="wrap"><span>© <span data-year>2026</span> Tech Nova Solutions, GCC</span><span><a href="gulfcheque/">GulfCheque</a> &nbsp; <a href="garage-manager/">Garage Manager</a></span></div>
+<footer class="foot">
+ <div class="wrap">
+  <div><a class="logo" href="#"><img src="logo.svg" alt="">Tech Nova Solutions</a><p>Software company in the GCC. © <span data-year>2026</span></p></div>
+  <div><b>Products</b><a href="gulfcheque/">GulfCheque</a><a href="garage-manager/">Garage Manager</a></div>
+  <div><b>Services</b><a href="#custom">Custom software</a><a href="#websites">Website design</a></div>
+  <div><b>Contact</b><a data-wa href="https://wa.me/918848115590">WhatsApp</a><a data-tel href="tel:+918848115590">+91 88481 15590</a></div>
+ </div>
 </footer>
 <script src="site.js"></script>
 </body>
