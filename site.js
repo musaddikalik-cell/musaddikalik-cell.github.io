@@ -1,7 +1,7 @@
 /* ======== Your settings: edit these ======== */
 const PHONE    = '+91 88481 15590';
 const WHATSAPP = '918848115590';   // number with country code, digits only
-const PRICE    = 'USD 49';        // GulfCheque price per computer, one time
+const PRICE    = 'USD 99';        // GulfCheque price per computer, one time
 const DOWNLOAD = 'https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/v1.0.0/GulfCheque-Setup-1.0.exe';   // GulfCheque setup file
 /* =========================================== */
 const $$ = s => document.querySelectorAll(s);
