@@ -2,6 +2,7 @@
 const PHONE    = '+91 88481 15590';
 const WHATSAPP = '918848115590';   // number with country code, digits only
 const PRICE    = 'USD 29';        // GulfCheque price per computer
+const DOWNLOAD = 'https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/v1.0.0/GulfCheque-Setup-1.0.exe';   // GulfCheque setup file
 /* =========================================== */
 const $$ = s => document.querySelectorAll(s);
 const wa = (sel, msg) => $$(sel).forEach(e => {
@@ -10,7 +11,7 @@ const wa = (sel, msg) => $$(sel).forEach(e => {
 });
 wa('[data-wa]');
 wa('[data-buy]', 'Hello, I would like to buy GulfCheque.');
-wa('[data-dl]', 'Hello, I would like the GulfCheque free trial.');
+$$('[data-dl]').forEach(e => e.href = DOWNLOAD);
 wa('[data-mail]', 'Hello, I have a question about GulfCheque.');
 $$('[data-tel]').forEach(e => { e.href = 'tel:' + PHONE.replace(/\s/g, ''); e.textContent = PHONE; });
 $$('[data-price]').forEach(e => e.textContent = PRICE);
