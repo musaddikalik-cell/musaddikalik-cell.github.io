@@ -1,164 +1,2246 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tech Nova Solutions | Software company in the GCC</title>
-<meta name="description" content="Tech Nova Solutions is a software company in the GCC. We make business apps, custom Windows and web software, and company websites.">
-<link rel="icon" href="logo.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Nova Solutions | Software company in the GCC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '"Segoe UI"', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            night: '#07100d',
+            forest: '#14342a',
+            tealbrand: '#1f5a45',
+            limebrand: '#c6f550',
+            ink: '#0f1d18',
+            muted: '#54635d',
+            paper: '#f2f5f4',
+            line: '#e1e7e4',
+          },
+          borderRadius: {
+            card: '28px',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --lime: #c6f550;
+      --night: #07100d;
+      --forest: #14342a;
+      --teal: #1f5a45;
+      --ink: #0f1d18;
+      --muted: #54635d;
+      --paper: #f2f5f4;
+      --line: #e1e7e4;
+      --hero-mx: 50%;
+      --hero-my: 32%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, "Segoe UI", Arial, sans-serif;
+      background-color: #ffffff;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 0. Luxury Page Loader Animation with Technova Logo Icon */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background-color: #07100d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.65s ease;
+    }
+
+    #page-loader.loader-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-orb {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .loader-ring-track {
+      fill: none;
+      stroke: rgba(198, 245, 80, 0.14);
+      stroke-width: 2;
+    }
+
+    .loader-ring-progress {
+      fill: none;
+      stroke: #c6f550;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      animation: loaderRingSweep 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      filter: drop-shadow(0 0 8px rgba(198, 245, 80, 0.65));
+    }
+
+    .loader-icon-pulse {
+      animation: loaderIconBloom 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+
+    @keyframes loaderRingSweep {
+      0% { stroke-dashoffset: 314; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes loaderIconBloom {
+      0% { transform: scale(0.76) rotate(-8deg); opacity: 0.25; filter: drop-shadow(0 0 0px rgba(198, 245, 80, 0)); }
+      55% { transform: scale(1.06) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 22px rgba(198, 245, 80, 0.65)); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 14px rgba(198, 245, 80, 0.45)); }
+    }
+
+
+    /* 1. Feather-Light Spring Follower Ring (Never hides native cursor) */
+    #cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(198, 245, 80, 0.55);
+      background: radial-gradient(circle, rgba(198, 245, 80, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background 0.25s ease,
+                  opacity 0.25s ease;
+    }
+
+    #cursor-aura.aura-active {
+      width: 56px;
+      height: 56px;
+      border-color: rgba(198, 245, 80, 0.9);
+      background: radial-gradient(circle, rgba(198, 245, 80, 0.22) 0%, transparent 72%);
+    }
+
+    /* 2. Hero Interactive Architectural Grid & Radial Illumination */
+    .hero-grid-base {
+      background-image:
+        linear-gradient(to right, rgba(198, 245, 80, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(198, 245, 80, 0.055) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
+
+    .hero-grid-glow {
+      background-image:
+        linear-gradient(to right, rgba(198, 245, 80, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(198, 245, 80, 0.42) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(380px circle at var(--hero-mx) var(--hero-my), black 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(380px circle at var(--hero-mx) var(--hero-my), black 0%, transparent 72%);
+    }
+
+    .hero-ambient-orb {
+      background: radial-gradient(circle at var(--hero-mx) var(--hero-my), rgba(198, 245, 80, 0.16) 0%, rgba(31, 90, 69, 0.14) 30%, transparent 64%);
+    }
+
+    /* Highlighted Word Hover Shimmer */
+    .word-shimmer {
+      background: linear-gradient(110deg, #c6f550 20%, #f1ffbe 50%, #c6f550 80%);
+      background-size: 220% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-position 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+
+    .word-shimmer:hover {
+      background-position: 0% 0;
+      filter: drop-shadow(0 0 18px rgba(198, 245, 80, 0.45));
+    }
+
+    /* 3. Magnetic Liquid-Sheen Buttons + Dual-Layer Kinetic Text Roll */
+    .btn-magnetic {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      overflow: hidden;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.25s ease;
+    }
+
+    .btn-magnetic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.44) 48%, transparent 78%);
+      transform: translateX(-140%) skewX(-18deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-magnetic:hover::before {
+      transform: translateX(140%) skewX(-18deg);
+    }
+
+    .btn-lime:hover {
+      box-shadow: 0 16px 38px -8px rgba(198, 245, 80, 0.58), 0 0 0 1.5px rgba(198, 245, 80, 0.85);
+    }
+
+    .btn-dark:hover {
+      box-shadow: 0 18px 34px -10px rgba(7, 16, 13, 0.5);
+    }
+
+    .btn-ghost-dark:hover {
+      background-color: rgba(198, 245, 80, 0.12);
+      border-color: rgba(198, 245, 80, 0.65);
+      box-shadow: 0 0 32px -6px rgba(198, 245, 80, 0.32);
+    }
+
+    .kinetic-wrap {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+
+    .kinetic-primary,
+    .kinetic-clone {
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kinetic-clone {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+    }
+
+    .group:hover .kinetic-primary,
+    .btn-magnetic:hover .kinetic-primary,
+    .group:hover .kinetic-clone,
+    .btn-magnetic:hover .kinetic-clone {
+      transform: translateY(-100%);
+    }
+
+    /* Arrow Launch Micro-Interaction */
+    .arrow-launch-wrap {
+      position: relative;
+      display: inline-flex;
+      overflow: hidden;
+      width: 16px;
+      height: 16px;
+    }
+
+    .arrow-launch-a,
+    .arrow-launch-b {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .arrow-launch-b {
+      transform: translate(-125%, 125%);
+    }
+
+    .group:hover .arrow-launch-a {
+      transform: translate(125%, -125%);
+    }
+
+    .group:hover .arrow-launch-b {
+      transform: translate(0, 0);
+    }
+
+    /* 4. Fluid Morphing Pill Nav Indicator */
+    .nav-pill-bg {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 9999px;
+      background: rgba(198, 245, 80, 0.18);
+      border: 1px solid rgba(198, 245, 80, 0.38);
+      box-shadow: 0 0 18px -4px rgba(198, 245, 80, 0.35);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.22s ease;
+      opacity: 0;
+    }
+
+    /* 5. Cursor-Tracking Spotlight & Luminous Border Cards */
+    .spotlight-dark {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.38s ease,
+                  opacity 0.35s ease;
+    }
+
+    .spotlight-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 245, 80, 0.16), transparent 56%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-dark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 245, 80, 0.95), rgba(31, 90, 69, 0.3) 48%, transparent 72%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .spotlight-dark:hover::before,
+    .spotlight-dark:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-dark:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 54px -22px rgba(0, 0, 0, 0.72), 0 0 32px -12px rgba(198, 245, 80, 0.18);
+    }
+
+    .spotlight-light {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  box-shadow 0.38s ease,
+                  opacity 0.35s ease;
+    }
+
+    .spotlight-light::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 245, 80, 0.28), rgba(31, 90, 69, 0.05) 45%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-light:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-light:hover {
+      transform: translateY(-7px);
+      border-color: #1f5a45;
+      box-shadow: 0 26px 48px -18px rgba(15, 29, 24, 0.18), 0 0 0 1px rgba(31, 90, 69, 0.16);
+    }
+
+    /* 6. Sibling-Dimming Editorial Focus Grid */
+    .focus-grid:hover .focus-card:not(:hover) {
+      opacity: 0.62;
+      transform: scale(0.985);
+    }
+
+    .focus-grid .focus-card:hover {
+      opacity: 1;
+      z-index: 10;
+    }
+
+    /* 7. 3D Holographic Tilt + Specular Glare on Hover */
+    .tilt-stage {
+      perspective: 1150px;
+    }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), rgba(198, 245, 80, 0.06) 35%, transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* 8. Expanding Lime Underline & Accent Sweep Bar */
+    .hover-underline {
+      position: relative;
+    }
+
+    .hover-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hover-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .accent-bar {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .accent-bar {
+      transform: scaleX(1);
+    }
+
+    /* Elastic Icon Spring */
+    .icon-spring {
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.25s ease,
+                  color 0.25s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .group:hover .icon-spring {
+      transform: translateY(-3px) rotate(-8deg) scale(1.1);
+      box-shadow: 0 10px 22px -6px rgba(198, 245, 80, 0.42);
+    }
+
+    /* Curtain Reveal Tag on Hover */
+    .hover-reveal-pill {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .hover-reveal-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Workshop Row Hover Glide + Left Accent Indicator */
+    .workshop-row {
+      position: relative;
+      transition: background-color 0.22s ease,
+                  transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease;
+    }
+
+    .workshop-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 9999px;
+      background: var(--lime);
+      transform: scaleY(0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .workshop-row:hover {
+      transform: translateX(5px);
+      background-color: rgba(198, 245, 80, 0.09);
+      border-color: rgba(198, 245, 80, 0.35);
+    }
+
+    .workshop-row:hover::before {
+      transform: scaleY(1);
+    }
+
+    /* Guaranteed Translucent #141d18 Pill Navbar & Drawer (Crisp over both dark & white sections) */
+    .glass-nav-pill {
+      background-color: rgba(20, 29, 24, 0.94);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px -12px rgba(7, 16, 13, 0.42), 0 0 0 1px rgba(20, 29, 24, 0.18);
+    }
+
+    .glass-nav-drawer {
+      background-color: rgba(20, 29, 24, 0.97);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Slow, Silky 16-Stop S-Curve Eased Dark-Green-to-White Transitions (Zero Banding) */
+    .hero-grid-fade {
+      mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 80%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 80%);
+    }
+
+    .seam-dark-to-white {
+      background-color: #ffffff;
+      background-image: linear-gradient(
+        180deg,
+        rgba(7, 16, 13, 1.000) 0%,
+        rgba(7, 16, 13, 0.987) 8%,
+        rgba(8, 20, 16, 0.951) 16%,
+        rgba(9, 23, 18, 0.896) 24%,
+        rgba(10, 26, 21, 0.825) 32%,
+        rgba(12, 30, 24, 0.741) 40%,
+        rgba(13, 33, 26, 0.648) 48%,
+        rgba(15, 36, 29, 0.550) 55%,
+        rgba(16, 38, 31, 0.450) 62%,
+        rgba(18, 40, 33, 0.352) 69%,
+        rgba(19, 42, 34, 0.259) 75%,
+        rgba(20, 44, 36, 0.175) 81%,
+        rgba(20, 44, 36, 0.104) 87%,
+        rgba(20, 44, 36, 0.049) 92%,
+        rgba(20, 44, 36, 0.013) 96%,
+        rgba(20, 44, 36, 0.000) 100%
+      );
+    }
+
+    .seam-white-to-dark {
+      background-color: #ffffff;
+      background-image: linear-gradient(
+        0deg,
+        rgba(7, 16, 13, 1.000) 0%,
+        rgba(7, 16, 13, 0.987) 8%,
+        rgba(8, 20, 16, 0.951) 16%,
+        rgba(9, 23, 18, 0.896) 24%,
+        rgba(10, 26, 21, 0.825) 32%,
+        rgba(12, 30, 24, 0.741) 40%,
+        rgba(13, 33, 26, 0.648) 48%,
+        rgba(15, 36, 29, 0.550) 55%,
+        rgba(16, 38, 31, 0.450) 62%,
+        rgba(18, 40, 33, 0.352) 69%,
+        rgba(19, 42, 34, 0.259) 75%,
+        rgba(20, 44, 36, 0.175) 81%,
+        rgba(20, 44, 36, 0.104) 87%,
+        rgba(20, 44, 36, 0.049) 92%,
+        rgba(20, 44, 36, 0.013) 96%,
+        rgba(20, 44, 36, 0.000) 100%
+      );
+    }
+
+    /* Cheque Guilloche Pattern */
+    .cheque-paper {
+      background-color: #fbfdf9;
+      background-image:
+        radial-gradient(rgba(31, 90, 69, 0.07) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(198, 245, 80, 0.14) 0%, rgba(255, 255, 255, 0) 45%, rgba(20, 52, 42, 0.05) 100%);
+      background-size: 14px 14px, 100% 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .tilt-card, .btn-magnetic {
+        transform: none !important;
+      }
+      #cursor-aura {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="hp">
-<nav>
- <div class="wrap">
-  <a class="logo" href="#"><img src="logo.svg?v=2" alt="">Tech Nova Solutions</a>
-  <div class="links"><a href="#products">Products</a><a href="#custom">Custom software</a><a href="#websites">Website design</a><a href="#about">About</a><a class="btn" href="#contact">Contact us</a></div>
- </div>
-</nav>
+<body class="bg-white text-ink selection:bg-limebrand selection:text-night">
 
-<header class="hero top">
- <div class="wrap">
-  <div>
-   <h1>Software built for business</h1>
-   <p class="lead">We build Windows and web apps that take the slow, manual work out of your day, and design websites for companies across the GCC.</p>
-   <div class="cta"><a class="btn" href="#products">See our products</a><a class="btn line" href="#custom">Get custom software</a></div>
-  </div>
-  <div class="show" role="img" aria-label="A GulfCheque cheque and the Garage Manager dashboard">
-   <div class="slip">
-    <div class="r"><span><b>GulfCheque</b><small>Cheque printing for GCC banks</small></span><span>23-12-2026</span></div>
-    <hr>
-    <div class="r"><span><small>Pay to</small><b>Al Noor Trading</b></span><span class="amt">AED 12,500.00</span></div>
-    <div class="say">Twelve Thousand Five Hundred UAE Dirhams Only</div>
-    <small>Prints on any office printer</small>
-   </div>
-   <div class="mini">
-    <b>Garage Manager</b>
-    <div class="k"><div><b>3</b>Active jobs</div><div><b>1</b>Ready for pickup</div><div><b>AED 845</b>Collected</div></div>
-   </div>
-  </div>
- </div>
-</header>
-
-<section class="trio">
- <div class="wrap">
-  <div><b>Windows 10 and 11</b>Ready-made desktop apps, free to try</div>
-  <div><b>Your data stays yours</b>Our apps keep it on your own computer</div>
-  <div><b>One working day</b>Our usual reply time, from the people who build the apps</div>
- </div>
-</section>
-
-<section id="products">
- <div class="wrap split">
-  <div>
-   <h2>GulfCheque prints your bank cheques</h2>
-   <p class="lead">Fill in the payee and amount once. GulfCheque prints the cheque in place, for GCC banks.</p>
-   <ul class="ticks">
-    <li>One cheque or a whole batch, on any office printer</li>
-    <li>Amount in words in English and Arabic</li>
-    <li>Pay once per computer, with no yearly renewal</li>
-   </ul>
-   <div class="cta"><a class="btn gold" data-dl href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/v1.0.0/GulfCheque-Setup-1.0.exe">Download free trial</a><a class="btn line" href="gulfcheque/">Explore GulfCheque</a></div>
-  </div>
-  <div class="box demo">
-   <form class="try">
-    <label>Pay to<input value="Al Noor Trading" maxlength="40"></label>
-    <label>Amount<input type="number" value="12500" min="0" max="999999999" step="any"></label>
-    <label>Currency<select><option>AED</option><option>SAR</option><option>KWD</option><option>BHD</option><option>OMR</option></select></label>
-   </form>
-   <div class="out">
-    <div class="r"><span><small>Pay to</small><b id="c-payee">Al Noor Trading</b></span><span class="amt" id="c-amt">12,500.00</span></div>
-    <div class="say" id="c-words">Twelve Thousand Five Hundred UAE Dirhams Only</div>
-   </div>
-   <p class="note">Try it: change the details and the words fill in.</p>
-  </div>
- </div>
-</section>
-
-<section id="custom" style="padding-top:0">
- <div class="wrap">
-  <div class="duo">
-   <div class="box">
-    <h3>Garage Manager</h3>
-    <p>Runs your workshop from one screen: job cards, vehicles, appointments, spare parts, invoices and accounts. For Windows 10 and 11.</p>
-    <div class="win gm" role="img" aria-label="Garage Manager dashboard with active jobs, vehicles ready for pickup and money collected">
-     <div class="side"><b>Al Waha Auto</b><span class="on">Dashboard</span><span>Job Cards</span><span>Vehicles</span><span>Invoices</span><span>Inventory</span></div>
-     <div class="main">
-      <div class="top">Dashboard<i>+ New Job Card</i></div>
-      <div class="kpi"><div>Active<b>3</b></div><div>Ready<b>1</b></div><div>Collected<b>AED 845</b></div></div>
-      <div class="job"><span>Nissan Patrol 2019<small>JC-1002, brake pads</small></span><em class="ok">Completed</em></div>
-      <div class="job"><span>Lexus LX 570 2020<small>JC-1004, battery test</small></span><em class="wt">Waiting Parts</em></div>
-     </div>
+  <!-- Page Loader Overlay with Technova Logo Icon -->
+  <div id="page-loader" role="status" aria-label="Loading Technova Software Solutions">
+    <div class="relative flex flex-col items-center">
+      <div class="absolute -inset-12 rounded-full bg-limebrand/10 blur-3xl pointer-events-none"></div>
+      <div class="loader-orb">
+        <svg class="loader-ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+          <circle class="loader-ring-track" cx="56" cy="56" r="50"></circle>
+          <circle class="loader-ring-progress" cx="56" cy="56" r="50"></circle>
+        </svg>
+        <img src="assets/technova-icon.png" alt="Technova logo icon" class="loader-icon-pulse w-12 h-12 object-contain relative z-10" />
+      </div>
     </div>
-    <div class="cta"><a class="btn" href="garage-manager/">Explore</a><a class="btn line" href="https://github.com/musaddikalik-cell/musaddikalik-cell.github.io/releases/download/garage-manager-v1.3.0/Garage-Manager-Setup-1.3.0.exe">Download free trial</a></div>
-   </div>
-   <div class="box">
-    <h3>Custom software, built around your work</h3>
-    <p>If your team still runs on paper, spreadsheets and retyping, tell us where the time goes. We build a Windows or web app for that job.</p>
-    <div class="tiles">
-     <div><b>Registers, forms and approvals</b>Replace paper logs and sign-off sheets.</div>
-     <div><b>Reports and dashboards</b>See the numbers without rebuilding spreadsheets.</div>
-     <div><b>Automation of repeated tasks</b>Cut out retyping and routine data entry.</div>
-     <div><b>CRM, HR and e-signature tools connected</b>Bring the tools you already use together.</div>
+  </div>
+
+  <!-- Spring Cursor Follower Ring -->
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Pill Navigation -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <nav class="glass-nav-pill pointer-events-auto max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3 rounded-full px-3 sm:px-4 py-2">
+      <!-- Brand Logo -->
+      <a href="#top" data-aura aria-label="Technova Software Solutions" class="group flex items-center pl-1.5 pr-2 py-0.5 rounded-full focus:outline-none">
+        <img src="assets/technova-logo.png" alt="Technova Software Solutions" class="h-7 sm:h-9 w-auto max-w-[140px] sm:max-w-[205px] object-contain transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(198,245,80,0.45)]" />
+      </a>
+
+      <!-- Desktop Nav Links with Fluid Morphing Pill -->
+      <div id="desktop-nav" class="hidden md:flex relative items-center gap-1 px-1 py-0.5">
+        <div id="nav-pill" class="nav-pill-bg"></div>
+        <a href="#products" data-nav-link data-aura class="relative z-10 px-3.5 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors rounded-full">Products</a>
+        <a href="#custom" data-nav-link data-aura class="relative z-10 px-3.5 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors rounded-full">Custom software</a>
+        <a href="#websites" data-nav-link data-aura class="relative z-10 px-3.5 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors rounded-full">Website design</a>
+        <a href="#about" data-nav-link data-aura class="relative z-10 px-3.5 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors rounded-full">About</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <a href="#contact" data-aura class="btn-magnetic btn-lime group bg-limebrand text-night font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full whitespace-nowrap shrink-0">
+          <span class="kinetic-wrap">
+            <span class="kinetic-primary">Contact us</span>
+            <span class="kinetic-clone" aria-hidden="true">Contact us</span>
+          </span>
+          <span class="arrow-launch-wrap" aria-hidden="true">
+            <i data-lucide="arrow-up-right" class="arrow-launch-a w-4 h-4"></i>
+            <i data-lucide="arrow-up-right" class="arrow-launch-b w-4 h-4"></i>
+          </span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="glass-nav-drawer hidden pointer-events-auto md:hidden max-w-6xl mx-auto mt-2 rounded-3xl p-4 shadow-2xl">
+      <div class="flex flex-col gap-1">
+        <a href="#products" class="mobile-nav-link px-4 py-3 rounded-2xl text-white/90 hover:bg-white/10 hover:text-limebrand font-medium transition-colors">Products</a>
+        <a href="#custom" class="mobile-nav-link px-4 py-3 rounded-2xl text-white/90 hover:bg-white/10 hover:text-limebrand font-medium transition-colors">Custom software</a>
+        <a href="#websites" class="mobile-nav-link px-4 py-3 rounded-2xl text-white/90 hover:bg-white/10 hover:text-limebrand font-medium transition-colors">Website design</a>
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-2xl text-white/90 hover:bg-white/10 hover:text-limebrand font-medium transition-colors">About</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-2xl text-limebrand hover:bg-limebrand/10 font-semibold transition-colors">Contact us</a>
+      </div>
     </div>
-    <div class="cta"><a class="btn" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a software quote</a></div>
-   </div>
-  </div>
-  <div class="box web" id="websites">
-   <div>
-    <h2>A website that explains what you do</h2>
-    <dl>
-     <div><dt>New company websites</dt><dd>Your services, products and contact details, easy to use on phones and computers.</dd></div>
-     <div><dt>Website redesign</dt><dd>A fresh, modern look for the site you already have, with clearer pages and wording.</dd></div>
-     <div><dt>Domain and launch</dt><dd>We help you choose a domain name, connect it and put your site online.</dd></div>
-    </dl>
-    <div class="cta"><a class="btn gold" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20website.">Ask for a website quote</a></div>
-   </div>
-   <div class="own2">
-    <h3>Your own app</h3>
-    <p>Need something that isn't here? We build it for your company, and more ready-made apps are on the way.</p>
-    <div class="cta"><a class="btn gold" href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Ask for a quote</a></div>
-   </div>
-  </div>
- </div>
-</section>
+  </header>
 
-<section id="about" style="padding-top:0">
- <div class="wrap split">
-  <div>
-   <h2>Built from real office work</h2>
-   <p class="lead">Tech Nova Solutions makes software for businesses in the GCC. Every app we sell started as a fix for a real problem in a real office.</p>
-  </div>
-  <div class="why">
-   <div><b>Made for GCC businesses</b>Regional currencies and bank cheques.</div>
-   <div><b>Simple to install and use</b>Download, install and start your trial.</div>
-   <div><b>Your data stays with you</b>Our apps keep it on your own computers.</div>
-   <div><b>Direct support</b>Talk to the people who build the software.</div>
-  </div>
- </div>
-</section>
+  <!-- HERO SECTION -->
+  <section id="top" class="relative bg-night text-white pt-32 pb-64 sm:pb-72 lg:pt-40 lg:pb-80 overflow-hidden">
+    <!-- Interactive Grid & Ambient Glow Layers -->
+    <div class="absolute inset-0 hero-grid-base hero-grid-fade pointer-events-none"></div>
+    <div id="hero-grid-glow" class="absolute inset-0 hero-grid-glow pointer-events-none"></div>
+    <div class="absolute inset-0 hero-ambient-orb pointer-events-none"></div>
+    <div class="absolute -top-24 right-0 w-[34rem] h-[34rem] rounded-full bg-tealbrand/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-limebrand/10 blur-3xl pointer-events-none"></div>
 
-<section id="contact" style="padding-top:0">
- <div class="wrap">
-  <div class="end">
-   <h2>Tell us what slows your team down</h2>
-   <p>Ask about our apps, custom software or a new website. We usually reply within one working day.</p>
-   <div class="chips"><a href="https://wa.me/918848115590?text=Hello%2C%20I%20have%20a%20question%20about%20GulfCheque.">GulfCheque</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20have%20a%20question%20about%20Garage%20Manager.">Garage Manager</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20custom%20software.">Custom software</a><a href="https://wa.me/918848115590?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20a%20website.">Website design</a></div>
-   <div class="cta"><a class="btn gold" data-wa href="https://wa.me/918848115590">Message us on WhatsApp</a></div>
-   <a data-tel href="tel:+918848115590">+91 88481 15590</a>
-  </div>
- </div>
-</section>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div data-aura class="inline-flex items-center gap-2 rounded-full bg-forest/80 border border-limebrand/25 px-3.5 py-1.5 text-xs font-medium text-limebrand mb-6 hover:border-limebrand/70 hover:bg-forest hover:shadow-lg hover:shadow-limebrand/15 transition-all duration-300 cursor-default">
+            <span class="w-2 h-2 rounded-full bg-limebrand animate-pulse"></span>
+            Software company in the GCC
+          </div>
 
-<footer class="foot">
- <div class="wrap">
-  <div><a class="logo" href="#"><img src="logo.svg?v=2" alt="">Tech Nova Solutions</a><p>Software company in the GCC. © <span data-year>2026</span></p></div>
-  <div><b>Products</b><a href="gulfcheque/">GulfCheque</a><a href="garage-manager/">Garage Manager</a></div>
-  <div><b>Services</b><a href="#custom">Custom software</a><a href="#websites">Website design</a></div>
-  <div><b>Contact</b><a data-wa href="https://wa.me/918848115590">WhatsApp</a><a data-tel href="tel:+918848115590">+91 88481 15590</a></div>
- </div>
-</footer>
-<script src="site.js?v=2"></script>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-white">
+            Software built for
+            <span class="relative inline-block word-shimmer cursor-default">
+              business
+              <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-limebrand/60" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 9.5C52 2.5 148 2.5 198 9.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
+            We build Windows and web apps that take the slow, manual work out of your day, and design websites for companies across the GCC.
+          </p>
+
+          <!-- Magnetic Hero CTAs -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#products" data-aura class="btn-magnetic btn-lime group bg-limebrand text-night font-semibold px-7 py-4 rounded-full text-sm sm:text-base">
+              <span class="kinetic-wrap">
+                <span class="kinetic-primary">See our products</span>
+                <span class="kinetic-clone" aria-hidden="true">See our products</span>
+              </span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </a>
+
+            <a href="#custom" data-aura class="btn-magnetic btn-ghost-dark group bg-white/5 border border-white/15 text-white font-semibold px-7 py-4 rounded-full text-sm sm:text-base">
+              <span class="kinetic-wrap">
+                <span class="kinetic-primary">Get custom software</span>
+                <span class="kinetic-clone" aria-hidden="true">Get custom software</span>
+              </span>
+              <i data-lucide="sparkles" class="w-4 h-4 text-limebrand transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Holographic Tilt Showcase Cluster -->
+        <div class="lg:col-span-5 tilt-stage">
+          <div data-aura class="tilt-card spotlight-dark rounded-card bg-gradient-to-br from-forest/90 via-[#0d221b] to-night border border-white/10 p-6 shadow-2xl shadow-black/50">
+            <div class="tilt-glare"></div>
+
+            <!-- Window Chrome -->
+            <div class="relative z-10 flex items-center justify-between pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-limebrand"></span>
+                <span class="ml-2 text-xs font-medium text-white/60">Tech Nova Desktop Suite</span>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-limebrand/15 text-limebrand border border-limebrand/25">Windows 10 &amp; 11</span>
+            </div>
+
+            <!-- Mini Product Preview Cards inside Hero -->
+            <div class="relative z-10 mt-5 space-y-3.5">
+              <a href="#gulfcheque" data-aura class="group block rounded-2xl bg-night/70 border border-white/10 hover:border-limebrand/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-night/95 hover:shadow-xl hover:shadow-black/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-white group-hover:text-limebrand transition-colors">GulfCheque</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-white/75 group-hover:bg-limebrand/15 group-hover:text-limebrand transition-colors">EN + العربية</span>
+                    </div>
+                    <p class="text-xs text-white/60 mt-1">Print GCC bank cheques in place — AED, SAR, QAR, KWD, BHD, OMR</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-limebrand group-hover:text-night text-white/70 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110">
+                    <span class="arrow-launch-wrap" aria-hidden="true">
+                      <i data-lucide="arrow-up-right" class="arrow-launch-a w-4 h-4"></i>
+                      <i data-lucide="arrow-up-right" class="arrow-launch-b w-4 h-4"></i>
+                    </span>
+                  </span>
+                </div>
+                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span class="text-white/50">Al Noor Trading</span>
+                  <span class="font-mono font-semibold text-limebrand">AED 12,450.75</span>
+                </div>
+              </a>
+
+              <a href="#garage-manager" data-aura class="group block rounded-2xl bg-night/70 border border-white/10 hover:border-limebrand/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-night/95 hover:shadow-xl hover:shadow-black/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-white group-hover:text-limebrand transition-colors">Garage Manager</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-tealbrand/50 text-limebrand">v1.3.0</span>
+                    </div>
+                    <p class="text-xs text-white/60 mt-1">Job cards, vehicles, spare parts, invoices &amp; accounts</p>
+                  </div>
+                  <span class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-limebrand group-hover:text-night text-white/70 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110">
+                    <span class="arrow-launch-wrap" aria-hidden="true">
+                      <i data-lucide="arrow-up-right" class="arrow-launch-a w-4 h-4"></i>
+                      <i data-lucide="arrow-up-right" class="arrow-launch-b w-4 h-4"></i>
+                    </span>
+                  </span>
+                </div>
+                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span class="text-white/50">Al Waha Auto Workshop</span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-limebrand"></span> Local database
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Strip (3 Tactile Spotlight Pillars with Sibling Focus) -->
+      <div class="focus-grid mt-16 grid sm:grid-cols-3 gap-4">
+        <div data-aura class="focus-card spotlight-dark group rounded-3xl bg-white/[0.04] border border-white/10 p-6">
+          <div class="relative z-10 flex items-start gap-4">
+            <div class="icon-spring w-11 h-11 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center shrink-0 group-hover:bg-limebrand group-hover:text-night">
+              <i data-lucide="monitor" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-semibold text-white text-base group-hover:text-limebrand transition-colors">Windows 10 and 11</h2>
+              <p class="text-sm text-white/65 mt-1 leading-relaxed">Ready-made desktop apps, free to try</p>
+            </div>
+          </div>
+          <div class="relative z-10 mt-5 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+            <div class="accent-bar h-full w-full bg-limebrand"></div>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-dark group rounded-3xl bg-white/[0.04] border border-white/10 p-6">
+          <div class="relative z-10 flex items-start gap-4">
+            <div class="icon-spring w-11 h-11 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center shrink-0 group-hover:bg-limebrand group-hover:text-night">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-semibold text-white text-base group-hover:text-limebrand transition-colors">Your data stays yours</h2>
+              <p class="text-sm text-white/65 mt-1 leading-relaxed">Our apps keep it on your own computer</p>
+            </div>
+          </div>
+          <div class="relative z-10 mt-5 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+            <div class="accent-bar h-full w-full bg-limebrand"></div>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-dark group rounded-3xl bg-white/[0.04] border border-white/10 p-6">
+          <div class="relative z-10 flex items-start gap-4">
+            <div class="icon-spring w-11 h-11 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center shrink-0 group-hover:bg-limebrand group-hover:text-night">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-semibold text-white text-base group-hover:text-limebrand transition-colors">One working day</h2>
+              <p class="text-sm text-white/65 mt-1 leading-relaxed">Our usual reply time, from the people who build the apps</p>
+            </div>
+          </div>
+          <div class="relative z-10 mt-5 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+            <div class="accent-bar h-full w-full bg-limebrand"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Seamless Dark-Green-to-White Gradient Transition -->
+    <div class="absolute bottom-0 inset-x-0 h-56 sm:h-64 lg:h-72 seam-dark-to-white pointer-events-none z-20" aria-hidden="true"></div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section id="products" class="pt-12 pb-20 lg:pt-16 lg:pb-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-tealbrand">
+          <span class="w-6 h-0.5 bg-limebrand rounded-full"></span>
+          Ready-made Windows apps
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+          Desktop tools built for daily GCC operations
+        </h2>
+        <p class="mt-3 text-muted text-base sm:text-lg">
+          Download, install on Windows 10 or 11, and start your free trial right away — with your data stored locally on your machine.
+        </p>
+      </div>
+
+      <!-- PRODUCT 1: GULFCHEQUE -->
+      <div id="gulfcheque" class="mt-12 spotlight-light rounded-card bg-paper border border-line p-6 sm:p-8 lg:p-10">
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Details -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white border border-line px-3 py-1 text-xs font-semibold text-tealbrand">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                GCC Bank Cheque Printing
+              </div>
+              <h3 class="mt-4 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">GulfCheque</h3>
+              <p class="mt-3 text-muted leading-relaxed">
+                Fill in the payee and amount once. GulfCheque prints the cheque in place, for GCC banks.
+              </p>
+
+              <ul class="mt-6 space-y-3">
+                <li class="group flex items-start gap-3 text-sm text-ink rounded-xl p-1.5 -ml-1.5 hover:bg-white/80 transition-colors">
+                  <span class="w-5 h-5 rounded-full bg-tealbrand/10 text-tealbrand group-hover:bg-limebrand group-hover:text-night group-hover:scale-110 flex items-center justify-center shrink-0 mt-0.5 transition-all">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>One cheque or a whole batch, on any office printer</span>
+                </li>
+                <li class="group flex items-start gap-3 text-sm text-ink rounded-xl p-1.5 -ml-1.5 hover:bg-white/80 transition-colors">
+                  <span class="w-5 h-5 rounded-full bg-tealbrand/10 text-tealbrand group-hover:bg-limebrand group-hover:text-night group-hover:scale-110 flex items-center justify-center shrink-0 mt-0.5 transition-all">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>Amount in words in English and Arabic</span>
+                </li>
+                <li class="group flex items-start gap-3 text-sm text-ink rounded-xl p-1.5 -ml-1.5 hover:bg-white/80 transition-colors">
+                  <span class="w-5 h-5 rounded-full bg-tealbrand/10 text-tealbrand group-hover:bg-limebrand group-hover:text-night group-hover:scale-110 flex items-center justify-center shrink-0 mt-0.5 transition-all">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>Pay once per computer, with no yearly renewal</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-trial="gulfcheque" data-aura class="btn-magnetic btn-dark group bg-night text-white hover:bg-forest font-semibold text-sm px-6 py-3.5 rounded-full">
+                <i data-lucide="download" class="w-4 h-4 text-limebrand transition-transform duration-300 group-hover:translate-y-0.5"></i>
+                <span class="kinetic-wrap">
+                  <span class="kinetic-primary">Download free trial</span>
+                  <span class="kinetic-clone" aria-hidden="true">Download free trial</span>
+                </span>
+              </button>
+              <a href="https://technovasolutions.online/gulfcheque/" target="_blank" rel="noopener noreferrer" data-aura class="btn-magnetic group bg-white border border-line hover:border-tealbrand text-ink font-semibold text-sm px-5 py-3.5 rounded-full">
+                <span>Product page</span>
+                <i data-lucide="external-link" class="w-4 h-4 text-muted group-hover:text-tealbrand transition-colors"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Live Demo -->
+          <div class="lg:col-span-7 tilt-stage">
+            <div data-aura class="tilt-card rounded-3xl bg-night text-white p-5 sm:p-6 border border-white/10 shadow-xl">
+              <div class="tilt-glare"></div>
+              <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+                  <span class="text-xs font-semibold text-limebrand flex items-center gap-1.5">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                    Try it: change the details and the words fill in
+                  </span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Cheque words language">
+                      <button type="button" data-cheque-lang="both" class="cheque-lang-btn px-2.5 py-1 rounded-full bg-limebrand text-night font-semibold transition-all">Both</button>
+                      <button type="button" data-cheque-lang="en" class="cheque-lang-btn px-2.5 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all">English</button>
+                      <button type="button" data-cheque-lang="ar" class="cheque-lang-btn px-2.5 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all">Arabic</button>
+                    </div>
+                    <div class="inline-flex rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Print mode">
+                      <button type="button" id="cheque-mode-single" class="px-3 py-1 rounded-full bg-limebrand text-night font-semibold transition-all">Single</button>
+                      <button type="button" id="cheque-mode-batch" class="px-3 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all">Batch (3)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="grid sm:grid-cols-12 gap-3 mb-5">
+                  <div class="sm:col-span-5">
+                    <label for="cheque-payee" class="block text-[11px] uppercase tracking-wider text-white/55 mb-1">Payee</label>
+                    <input id="cheque-payee" type="text" value="Al Noor Trading" class="w-full rounded-xl bg-white/10 border border-white/15 hover:border-limebrand/50 focus:border-limebrand focus:outline-none px-3 py-2 text-sm text-white placeholder-white/40 transition-colors" />
+                  </div>
+                  <div class="sm:col-span-4">
+                    <label for="cheque-amount" class="block text-[11px] uppercase tracking-wider text-white/55 mb-1">Amount</label>
+                    <input id="cheque-amount" type="number" step="0.01" min="0" max="999999999" value="12450.75" class="w-full rounded-xl bg-white/10 border border-white/15 hover:border-limebrand/50 focus:border-limebrand focus:outline-none px-3 py-2 text-sm text-white font-mono transition-colors" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label for="cheque-currency" class="block text-[11px] uppercase tracking-wider text-white/55 mb-1">Currency</label>
+                    <select id="cheque-currency" class="w-full rounded-xl bg-forest border border-white/15 hover:border-limebrand/50 focus:border-limebrand focus:outline-none px-3 py-2 text-sm text-white font-semibold transition-colors">
+                      <option value="AED">AED</option>
+                      <option value="SAR">SAR</option>
+                      <option value="QAR">QAR</option>
+                      <option value="KWD">KWD</option>
+                      <option value="BHD">BHD</option>
+                      <option value="OMR">OMR</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Live Cheque Visual -->
+                <div class="cheque-paper rounded-2xl border border-tealbrand/20 p-4 sm:p-5 text-ink shadow-inner">
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b border-tealbrand/15">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-md bg-night text-limebrand flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C12 8 9 11 4 12H20C15 13 12 16 12 21" stroke="#c6f550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="text-xs font-bold tracking-wide uppercase text-tealbrand">GCC Bank Cheque Preview</span>
+                    </div>
+                    <span id="cheque-date-display" class="text-xs font-mono font-semibold text-muted bg-white/80 px-2.5 py-1 rounded-lg border border-line">23 / 12 / 2026</span>
+                  </div>
+
+                  <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] uppercase tracking-widest text-muted block">Pay Against This Cheque To</span>
+                      <span id="cheque-payee-display" class="text-base sm:text-lg font-bold text-ink">Al Noor Trading</span>
+                    </div>
+                    <div class="bg-white border-2 border-tealbrand/30 rounded-xl px-3.5 py-1.5 font-mono font-extrabold text-base sm:text-lg text-forest shadow-sm">
+                      <span id="cheque-amount-display">AED 12,450.75</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 space-y-2.5 pt-3 border-t border-dashed border-tealbrand/20">
+                    <div id="cheque-words-en-wrap" class="bg-white/60 rounded-xl px-3 py-2 border border-line/70">
+                      <span class="text-[10px] uppercase tracking-widest text-muted block">Amount in Words (English)</span>
+                      <p id="cheque-words-en" class="text-xs sm:text-sm font-semibold text-ink leading-snug mt-0.5"></p>
+                    </div>
+                    <div id="cheque-words-ar-wrap" dir="rtl" class="text-right bg-white/75 rounded-xl px-3 py-2 border border-line">
+                      <span class="text-[10px] text-muted block">المبلغ بالحروف (العربية)</span>
+                      <p id="cheque-words-ar" class="text-xs sm:text-sm font-semibold text-forest leading-snug mt-0.5"></p>
+                    </div>
+                  </div>
+
+                  <div id="cheque-batch-banner" class="hidden mt-3 pt-3 border-t border-tealbrand/15 flex items-center justify-between text-xs text-tealbrand font-medium">
+                    <span>Batch print queue ready: 3 cheques aligned for standard A4 / cheque tray</span>
+                    <span class="font-mono font-bold text-forest" id="cheque-batch-total"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2: GARAGE MANAGER -->
+      <div id="garage-manager" class="mt-8 spotlight-light rounded-card bg-paper border border-line p-6 sm:p-8 lg:p-10">
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Interactive Workshop Preview -->
+          <div class="lg:col-span-7 order-2 lg:order-1 tilt-stage">
+            <div data-aura class="tilt-card rounded-3xl bg-night text-white border border-white/10 shadow-xl overflow-hidden">
+              <div class="tilt-glare"></div>
+              <!-- Desktop Top Bar -->
+              <div class="relative z-10 flex items-center justify-between px-4 py-3 bg-[#0c1a15] border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-limebrand"></span>
+                  <span class="ml-2 text-xs font-semibold text-white">Garage Manager — <span class="text-limebrand">Al Waha Auto</span></span>
+                </div>
+                <span class="text-[11px] text-white/55 font-mono">v1.3.0</span>
+              </div>
+
+              <!-- App Shell -->
+              <div class="relative z-10 grid sm:grid-cols-12 min-h-[310px]">
+                <!-- Sidebar -->
+                <div class="sm:col-span-4 bg-[#0a1612] border-b sm:border-b-0 sm:border-r border-white/10 p-3 flex sm:flex-col gap-1 overflow-x-auto">
+                  <button type="button" data-garage-tab="dashboard" class="garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition-all bg-limebrand text-night">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
+                  </button>
+                  <button type="button" data-garage-tab="jobs" class="garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-all text-white/70 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Job Cards
+                  </button>
+                  <button type="button" data-garage-tab="vehicles" class="garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-all text-white/70 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="car" class="w-3.5 h-3.5"></i> Vehicles
+                  </button>
+                  <button type="button" data-garage-tab="invoices" class="garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-all text-white/70 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Invoices
+                  </button>
+                  <button type="button" data-garage-tab="inventory" class="garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-all text-white/70 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="package" class="w-3.5 h-3.5"></i> Inventory
+                  </button>
+                </div>
+
+                <!-- Main Workspace Panel -->
+                <div id="garage-panel" class="sm:col-span-8 p-4 sm:p-5 flex flex-col justify-between">
+                  <!-- Rendered dynamically via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white border border-line px-3 py-1 text-xs font-semibold text-tealbrand">
+                <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                Auto Workshop Management
+              </div>
+              <h3 class="mt-4 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">Garage Manager</h3>
+              <p class="mt-3 text-muted leading-relaxed">
+                Runs your workshop from one screen: job cards, vehicles, appointments, spare parts, invoices and accounts. For Windows 10 and 11.
+              </p>
+
+              <div class="mt-6 grid grid-cols-2 gap-2.5 text-xs font-medium text-ink">
+                <div class="group rounded-2xl bg-white border border-line px-3.5 py-2.5 flex items-center gap-2 hover:border-tealbrand hover:bg-night hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-default">
+                  <i data-lucide="clipboard-check" class="w-4 h-4 text-tealbrand group-hover:text-limebrand shrink-0 transition-colors"></i> Job cards &amp; status
+                </div>
+                <div class="group rounded-2xl bg-white border border-line px-3.5 py-2.5 flex items-center gap-2 hover:border-tealbrand hover:bg-night hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-default">
+                  <i data-lucide="car-front" class="w-4 h-4 text-tealbrand group-hover:text-limebrand shrink-0 transition-colors"></i> Vehicle history
+                </div>
+                <div class="group rounded-2xl bg-white border border-line px-3.5 py-2.5 flex items-center gap-2 hover:border-tealbrand hover:bg-night hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-default">
+                  <i data-lucide="boxes" class="w-4 h-4 text-tealbrand group-hover:text-limebrand shrink-0 transition-colors"></i> Spare parts stock
+                </div>
+                <div class="group rounded-2xl bg-white border border-line px-3.5 py-2.5 flex items-center gap-2 hover:border-tealbrand hover:bg-night hover:text-white hover:-translate-y-1 transition-all duration-300 cursor-default">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4 text-tealbrand group-hover:text-limebrand shrink-0 transition-colors"></i> Invoices &amp; accounts
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-trial="garage" data-aura class="btn-magnetic btn-dark group bg-night text-white hover:bg-forest font-semibold text-sm px-6 py-3.5 rounded-full">
+                <i data-lucide="download" class="w-4 h-4 text-limebrand transition-transform duration-300 group-hover:translate-y-0.5"></i>
+                <span class="kinetic-wrap">
+                  <span class="kinetic-primary">Download free trial</span>
+                  <span class="kinetic-clone" aria-hidden="true">Download free trial</span>
+                </span>
+              </button>
+              <a href="https://technovasolutions.online/garage-manager/" target="_blank" rel="noopener noreferrer" data-aura class="btn-magnetic group bg-white border border-line hover:border-tealbrand text-ink font-semibold text-sm px-5 py-3.5 rounded-full">
+                <span>Product page</span>
+                <i data-lucide="external-link" class="w-4 h-4 text-muted group-hover:text-tealbrand transition-colors"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM SOFTWARE SECTION -->
+  <section id="custom" class="pt-56 pb-56 sm:pt-64 sm:pb-64 lg:pt-72 lg:pb-72 bg-night text-white relative overflow-hidden">
+    <div class="absolute top-0 inset-x-0 h-44 sm:h-56 lg:h-64 seam-white-to-dark pointer-events-none z-20" aria-hidden="true"></div>
+    <div class="absolute inset-0 hero-grid-base hero-grid-fade opacity-60 pointer-events-none"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-limebrand">
+            <span class="w-6 h-0.5 bg-limebrand rounded-full"></span>
+            Custom software
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Replace paper, spreadsheets and retyping
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-white/70 text-base leading-relaxed">
+            If your team still runs on paper, spreadsheets and retyping, tell us where the time goes. We build a Windows or web app for that job.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sibling-Dimming Focus Grid with Curtain Reveal -->
+      <div class="focus-grid mt-12 grid md:grid-cols-2 gap-5">
+        <div data-aura class="focus-card spotlight-dark group rounded-card bg-white/[0.04] border border-white/10 p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-limebrand/15 text-limebrand border border-limebrand/30">Paperless Workflow</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-white group-hover:text-limebrand transition-colors">Registers, forms and approvals</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Replace paper logs and sign-off sheets with clean, searchable digital records tailored to your workflow.</p>
+            <div class="mt-6 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+              <div class="accent-bar h-full w-full bg-limebrand"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-dark group rounded-card bg-white/[0.04] border border-white/10 p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-limebrand/15 text-limebrand border border-limebrand/30">Live Visibility</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-white group-hover:text-limebrand transition-colors">Reports and dashboards</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">See the numbers without rebuilding spreadsheets every week or chasing manual updates.</p>
+            <div class="mt-6 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+              <div class="accent-bar h-full w-full bg-limebrand"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-dark group rounded-card bg-white/[0.04] border border-white/10 p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="zap" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-limebrand/15 text-limebrand border border-limebrand/30">Zero Retyping</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-white group-hover:text-limebrand transition-colors">Automation of repeated tasks</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Cut out retyping and routine data entry so your team focuses on real decisions.</p>
+            <div class="mt-6 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+              <div class="accent-bar h-full w-full bg-limebrand"></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-dark group rounded-card bg-white/[0.04] border border-white/10 p-7">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-forest border border-limebrand/25 text-limebrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="link-2" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-limebrand/15 text-limebrand border border-limebrand/30">Unified Tools</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-white group-hover:text-limebrand transition-colors">CRM, HR and e-signature tools connected</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Bring the tools you already use together so data moves cleanly without manual copy-paste.</p>
+            <div class="mt-6 h-0.5 w-full bg-white/10 overflow-hidden rounded-full">
+              <div class="accent-bar h-full w-full bg-limebrand"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- "Your own app" Callout Banner -->
+      <div data-aura class="mt-8 spotlight-dark rounded-card bg-gradient-to-r from-forest via-[#163d30] to-forest border border-limebrand/30 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="relative z-10 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-limebrand">Your own app</span>
+          <h3 class="mt-2 text-2xl font-extrabold text-white">Need something that isn't here?</h3>
+          <p class="mt-2 text-white/75 text-sm sm:text-base">
+            We build it for your company, and more ready-made apps are on the way.
+          </p>
+        </div>
+        <div class="relative z-10 shrink-0">
+          <button type="button" data-select-contact="custom" data-aura class="btn-magnetic btn-lime group bg-limebrand text-night font-semibold text-sm px-6 py-3.5 rounded-full">
+            <span class="kinetic-wrap">
+              <span class="kinetic-primary">Tell us what you need</span>
+              <span class="kinetic-clone" aria-hidden="true">Tell us what you need</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Seamless Dark-Green-to-White Gradient Transition -->
+    <div class="absolute bottom-0 inset-x-0 h-48 sm:h-60 lg:h-64 seam-dark-to-white pointer-events-none z-20" aria-hidden="true"></div>
+  </section>
+
+  <!-- WEBSITE DESIGN SECTION -->
+  <section id="websites" class="pt-12 pb-20 lg:pt-16 lg:pb-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-tealbrand">
+          <span class="w-6 h-0.5 bg-limebrand rounded-full"></span>
+          Website design
+        </span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+          A website that explains what you do
+        </h2>
+      </div>
+
+      <div class="focus-grid mt-12 grid md:grid-cols-3 gap-6">
+        <div data-aura class="focus-card spotlight-light group rounded-card bg-paper border border-line p-7 flex flex-col justify-between">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-white border border-line text-tealbrand flex items-center justify-center shadow-sm group-hover:bg-night group-hover:text-limebrand group-hover:border-night">
+                <i data-lucide="layout" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-night text-limebrand">Responsive</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-ink">New company websites</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Services, products, and contact details, easy to use on phones and computers.
+            </p>
+          </div>
+          <div class="relative z-10 mt-8 pt-5 border-t border-line flex items-center justify-between">
+            <button type="button" data-select-contact="website" class="hover-underline text-sm font-semibold text-tealbrand inline-flex items-center gap-1.5">
+              Start a new site
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-light group rounded-card bg-paper border border-line p-7 flex flex-col justify-between">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-white border border-line text-tealbrand flex items-center justify-center shadow-sm group-hover:bg-night group-hover:text-limebrand group-hover:border-night">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-night text-limebrand">Modern UI</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-ink">Website redesign</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              A fresh, modern look for an existing site, with clearer pages and wording.
+            </p>
+          </div>
+          <div class="relative z-10 mt-8 pt-5 border-t border-line flex items-center justify-between">
+            <button type="button" data-select-contact="website" class="hover-underline text-sm font-semibold text-tealbrand inline-flex items-center gap-1.5">
+              Refresh your site
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div data-aura class="focus-card spotlight-light group rounded-card bg-paper border border-line p-7 flex flex-col justify-between">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between">
+              <div class="icon-spring w-12 h-12 rounded-2xl bg-white border border-line text-tealbrand flex items-center justify-center shadow-sm group-hover:bg-night group-hover:text-limebrand group-hover:border-night">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </div>
+              <span class="hover-reveal-pill text-[11px] font-semibold px-2.5 py-1 rounded-full bg-night text-limebrand">Go Live</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-ink">Domain and launch</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Choosing a domain name, connecting it, and putting the site online.
+            </p>
+          </div>
+          <div class="relative z-10 mt-8 pt-5 border-t border-line flex items-center justify-between">
+            <button type="button" data-select-contact="website" class="hover-underline text-sm font-semibold text-tealbrand inline-flex items-center gap-1.5">
+              Get online fast
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-20 lg:py-24 bg-paper border-y border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-tealbrand">
+            <span class="w-6 h-0.5 bg-limebrand rounded-full"></span>
+            About us
+          </span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+            Built from real office work
+          </h2>
+          <p class="mt-4 text-muted text-base leading-relaxed">
+            Tech Nova Solutions makes software for businesses in the GCC. Every app we sell started as a fix for a real problem in a real office.
+          </p>
+        </div>
+
+        <div class="focus-grid lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div data-aura class="focus-card spotlight-light group rounded-3xl bg-white border border-line p-6">
+            <div class="relative z-10">
+              <div class="icon-spring w-10 h-10 rounded-xl bg-paper text-tealbrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <h3 class="mt-4 font-bold text-ink">Made for GCC businesses</h3>
+              <p class="mt-1.5 text-sm text-muted">Regional currencies and bank cheques.</p>
+            </div>
+          </div>
+
+          <div data-aura class="focus-card spotlight-light group rounded-3xl bg-white border border-line p-6">
+            <div class="relative z-10">
+              <div class="icon-spring w-10 h-10 rounded-xl bg-paper text-tealbrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="download-cloud" class="w-5 h-5"></i>
+              </div>
+              <h3 class="mt-4 font-bold text-ink">Simple to install and use</h3>
+              <p class="mt-1.5 text-sm text-muted">Download, install and start your trial.</p>
+            </div>
+          </div>
+
+          <div data-aura class="focus-card spotlight-light group rounded-3xl bg-white border border-line p-6">
+            <div class="relative z-10">
+              <div class="icon-spring w-10 h-10 rounded-xl bg-paper text-tealbrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="hard-drive" class="w-5 h-5"></i>
+              </div>
+              <h3 class="mt-4 font-bold text-ink">Your data stays with you</h3>
+              <p class="mt-1.5 text-sm text-muted">Our apps keep it on your own computers.</p>
+            </div>
+          </div>
+
+          <div data-aura class="focus-card spotlight-light group rounded-3xl bg-white border border-line p-6">
+            <div class="relative z-10">
+              <div class="icon-spring w-10 h-10 rounded-xl bg-paper text-tealbrand flex items-center justify-center group-hover:bg-limebrand group-hover:text-night">
+                <i data-lucide="message-square-code" class="w-5 h-5"></i>
+              </div>
+              <h3 class="mt-4 font-bold text-ink">Direct support</h3>
+              <p class="mt-1.5 text-sm text-muted">Talk to the people who build the software.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="spotlight-dark rounded-card bg-night text-white p-7 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
+        <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Contact Details -->
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-limebrand">
+              <span class="w-6 h-0.5 bg-limebrand rounded-full"></span>
+              Contact us
+            </span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Talk directly to the people who build the apps
+            </h2>
+            <p class="mt-4 text-white/70 text-base leading-relaxed">
+              We usually reply within one working day. Choose a topic to start a pre-filled WhatsApp message or call us directly.
+            </p>
+
+            <div class="mt-8 space-y-3">
+              <div class="group flex items-center justify-between gap-3 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3.5 hover:border-limebrand/50 hover:bg-white/[0.08] transition-all">
+                <div class="flex items-center gap-3">
+                  <span class="icon-spring w-10 h-10 rounded-xl bg-forest text-limebrand group-hover:bg-limebrand group-hover:text-night flex items-center justify-center">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <span class="text-xs text-white/55 block">Phone &amp; WhatsApp</span>
+                    <a href="tel:+918848115590" class="font-semibold text-white hover:text-limebrand transition-colors">+91 88481 15590</a>
+                  </div>
+                </div>
+                <button type="button" id="copy-phone-btn" data-aura class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-limebrand hover:text-night text-xs font-semibold text-white transition-all hover:scale-105">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive WhatsApp Topic Composer -->
+          <div class="lg:col-span-7 rounded-3xl bg-white/[0.04] border border-white/10 p-5 sm:p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white/60">1. Select what you're asking about</span>
+            <div class="mt-3 grid sm:grid-cols-2 gap-2.5" id="contact-topic-grid">
+              <button type="button" data-topic="gulfcheque" data-aura class="contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-limebrand/15 border-limebrand text-white hover:-translate-y-0.5">
+                <span class="font-semibold text-sm block">GulfCheque</span>
+                <span class="text-xs text-white/65">GCC cheque printing trial or license</span>
+              </button>
+              <button type="button" data-topic="garage" data-aura class="contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-white/[0.03] border-white/10 text-white/80 hover:border-limebrand/40 hover:bg-white/[0.08] hover:-translate-y-0.5">
+                <span class="font-semibold text-sm block">Garage Manager</span>
+                <span class="text-xs text-white/60">Workshop software demo or setup</span>
+              </button>
+              <button type="button" data-topic="custom" data-aura class="contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-white/[0.03] border-white/10 text-white/80 hover:border-limebrand/40 hover:bg-white/[0.08] hover:-translate-y-0.5">
+                <span class="font-semibold text-sm block">Custom software</span>
+                <span class="text-xs text-white/60">Windows or web app for your team</span>
+              </button>
+              <button type="button" data-topic="website" data-aura class="contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-white/[0.03] border-white/10 text-white/80 hover:border-limebrand/40 hover:bg-white/[0.08] hover:-translate-y-0.5">
+                <span class="font-semibold text-sm block">Website design</span>
+                <span class="text-xs text-white/60">New site, redesign, or domain launch</span>
+              </button>
+            </div>
+
+            <div class="mt-5">
+              <label for="whatsapp-message" class="text-xs font-semibold uppercase tracking-wider text-white/60 block">2. Customize your message</label>
+              <textarea id="whatsapp-message" rows="3" class="mt-2 w-full rounded-2xl bg-night/80 border border-white/15 hover:border-limebrand/40 focus:border-limebrand focus:outline-none p-3.5 text-sm text-white leading-relaxed transition-colors"></textarea>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-white/55">Opens WhatsApp with +91 88481 15590</span>
+              <a id="whatsapp-launch-link" href="https://wa.me/918848115590" target="_blank" rel="noopener noreferrer" data-aura class="btn-magnetic btn-lime group bg-limebrand text-night font-semibold text-sm px-6 py-3.5 rounded-full">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span class="kinetic-wrap">
+                  <span class="kinetic-primary">Message on WhatsApp</span>
+                  <span class="kinetic-clone" aria-hidden="true">Message on WhatsApp</span>
+                </span>
+                <span class="arrow-launch-wrap" aria-hidden="true">
+                  <i data-lucide="arrow-up-right" class="arrow-launch-a w-4 h-4"></i>
+                  <i data-lucide="arrow-up-right" class="arrow-launch-b w-4 h-4"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative bg-night text-white overflow-hidden pt-20 pb-12 border-t border-white/10">
+    <!-- Subtle Ambient Emerald Glow & Faded Grid -->
+    <div class="absolute inset-0 hero-grid-base opacity-35 pointer-events-none"></div>
+    <div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[38rem] h-56 rounded-full bg-tealbrand/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-limebrand/40 to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-12 pb-12 border-b border-white/10">
+        <!-- Brand Column (Native Transparent Logo — Zero Box) -->
+        <div class="md:col-span-5">
+          <a href="#top" data-aura aria-label="Technova Software Solutions" class="group inline-block focus:outline-none">
+            <img src="assets/technova-logo.png" alt="Technova Software Solutions" class="h-10 sm:h-11 w-auto max-w-[230px] object-contain transition-transform duration-300 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_14px_rgba(198,245,80,0.4)]" />
+          </a>
+          <p class="mt-4 text-sm text-white/65 max-w-sm leading-relaxed">
+            Windows desktop apps, custom business software, and modern websites built from real office work across the GCC.
+          </p>
+          <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-forest/70 border border-limebrand/25 px-3.5 py-1.5 text-xs font-medium text-limebrand">
+            <span class="w-1.5 h-1.5 rounded-full bg-limebrand animate-pulse"></span>
+            Usually replies within one working day
+          </div>
+        </div>
+
+        <!-- Products Links -->
+        <div class="md:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white/45">Products</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+            <li><a href="#gulfcheque" class="hover-underline hover:text-limebrand transition-colors">GulfCheque</a></li>
+            <li><a href="#garage-manager" class="hover-underline hover:text-limebrand transition-colors">Garage Manager</a></li>
+            <li><a href="#products" class="hover-underline hover:text-limebrand transition-colors">Free trials</a></li>
+          </ul>
+        </div>
+
+        <!-- Services & Company Links -->
+        <div class="md:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white/45">Services</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/75">
+            <li><a href="#custom" class="hover-underline hover:text-limebrand transition-colors">Custom software</a></li>
+            <li><a href="#websites" class="hover-underline hover:text-limebrand transition-colors">Website design</a></li>
+            <li><a href="#about" class="hover-underline hover:text-limebrand transition-colors">About us</a></li>
+            <li><a href="#contact" class="hover-underline hover:text-limebrand transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact Column -->
+        <div class="md:col-span-3 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest text-white/45">Direct Support</h3>
+            <a href="tel:+918848115590" class="mt-4 inline-block text-base font-semibold text-white hover:text-limebrand transition-colors">
+              +91 88481 15590
+            </a>
+            <p class="mt-1 text-xs text-white/55">Talk directly to the people who build the software.</p>
+            <a href="https://wa.me/918848115590" target="_blank" rel="noopener noreferrer" data-aura class="mt-4 btn-magnetic btn-ghost-dark group inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/15 px-4 py-2 text-xs font-semibold text-white hover:text-limebrand">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-limebrand"></i>
+              <span>Chat on WhatsApp</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>Software company in the GCC. &copy; 2026 Technova Software Solutions.</p>
+        <div class="flex items-center gap-4">
+          <span>Windows 10 &amp; 11 · Local-first data</span>
+          <a href="#top" data-aura aria-label="Back to top" class="group w-9 h-9 rounded-full bg-white/5 hover:bg-limebrand border border-white/15 hover:border-limebrand text-white/75 hover:text-night flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FREE TRIAL MODAL -->
+  <div id="trial-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-night/75 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-card bg-white text-ink p-6 sm:p-7 shadow-2xl border border-line">
+      <button type="button" id="close-trial-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-paper hover:bg-line text-muted hover:text-ink flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-tealbrand">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i> Windows 10 &amp; 11 Free Trial
+      </span>
+      <h3 id="modal-product-title" class="mt-2 text-2xl font-extrabold text-ink">GulfCheque</h3>
+      <p id="modal-product-desc" class="mt-2 text-sm text-muted leading-relaxed"></p>
+
+      <div class="mt-5 rounded-2xl bg-paper border border-line p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-muted">Installer package</span>
+          <span id="modal-installer-name" class="font-mono font-semibold text-ink">GulfCheque-Setup-1.0.exe</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-muted">Data storage</span>
+          <span class="font-semibold text-tealbrand">100% local on your PC</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a id="modal-official-link" href="https://technovasolutions.online/gulfcheque/" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-lime flex-1 bg-limebrand text-night font-semibold text-sm px-5 py-3 rounded-full text-center">
+          Open download page
+        </a>
+        <button type="button" id="modal-ask-whatsapp" class="btn-magnetic flex-1 bg-night text-white font-semibold text-sm px-5 py-3 rounded-full text-center">
+          Ask on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-300 rounded-full bg-night text-white border border-limebrand/40 px-4 py-2.5 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-limebrand"></span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // 0. Dismiss Page Loader smoothly after logo icon animation completes
+      const pageLoader = document.getElementById('page-loader');
+      if (pageLoader) {
+        const dismissDelay = prefersReducedMotion ? 50 : 1220;
+        const hideLoader = () => {
+          pageLoader.classList.add('loader-hidden');
+        };
+        if (document.readyState === 'complete') {
+          setTimeout(hideLoader, dismissDelay);
+        } else {
+          window.addEventListener('load', () => setTimeout(hideLoader, dismissDelay), { once: true });
+          // Safety fallback in case a slow external asset delays window.load
+          setTimeout(hideLoader, 2400);
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = message;
+        toastEl.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      // 1. Feather-Light Spring Cursor Aura (Fine Pointer Only)
+      const cursorAura = document.getElementById('cursor-aura');
+      if (cursorAura && !prefersReducedMotion && isFinePointer) {
+        let mx = -100, my = -100;
+        let ax = -100, ay = -100;
+        let visible = false;
+        let auraRaf = null;
+
+        window.addEventListener('pointermove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!visible) {
+            visible = true;
+            ax = mx;
+            ay = my;
+            cursorAura.style.opacity = '1';
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+          visible = false;
+          cursorAura.style.opacity = '0';
+        });
+
+        document.querySelectorAll('[data-aura]').forEach((el) => {
+          el.addEventListener('pointerenter', () => cursorAura.classList.add('aura-active'));
+          el.addEventListener('pointerleave', () => cursorAura.classList.remove('aura-active'));
+        });
+
+        function tickAura() {
+          ax += (mx - ax) * 0.18;
+          ay += (my - ay) * 0.18;
+          const half = cursorAura.classList.contains('aura-active') ? 28 : 17;
+          cursorAura.style.transform = `translate3d(${(ax - half).toFixed(1)}px, ${(ay - half).toFixed(1)}px, 0)`;
+          auraRaf = requestAnimationFrame(tickAura);
+        }
+        if (auraRaf) cancelAnimationFrame(auraRaf);
+        auraRaf = requestAnimationFrame(tickAura);
+      }
+
+      // 2. Hero Interactive Grid Illumination
+      const heroSection = document.getElementById('top');
+      if (heroSection && !prefersReducedMotion && isFinePointer) {
+        heroSection.addEventListener('pointermove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          heroSection.style.setProperty('--hero-mx', `${e.clientX - rect.left}px`);
+          heroSection.style.setProperty('--hero-my', `${e.clientY - rect.top}px`);
+        });
+      }
+
+      // 3. Cursor-Tracking Spotlight Cards (Dark & Light)
+      if (!prefersReducedMotion && isFinePointer) {
+        document.querySelectorAll('.spotlight-dark, .spotlight-light').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      // 4. 3D Holographic Tilt + Specular Glare on Hover
+      if (!prefersReducedMotion && isFinePointer) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotateY = (px - 0.5) * 10;
+            const rotateX = (0.5 - py) * 9;
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
+            card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+          });
+        });
+      }
+
+      // 5. Magnetic Buttons
+      if (!prefersReducedMotion && isFinePointer) {
+        document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.26;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+      }
+
+      // 6. Fluid Morphing Pill Navigation
+      const desktopNav = document.getElementById('desktop-nav');
+      const navPill = document.getElementById('nav-pill');
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+      let activeNavLink = null;
+
+      function positionNavPill(target) {
+        if (!desktopNav || !navPill || !target) return;
+        const navRect = desktopNav.getBoundingClientRect();
+        const linkRect = target.getBoundingClientRect();
+        navPill.style.width = `${linkRect.width}px`;
+        navPill.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+        navPill.style.opacity = '1';
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('mouseenter', () => positionNavPill(link));
+        link.addEventListener('focus', () => positionNavPill(link));
+      });
+
+      if (desktopNav) {
+        desktopNav.addEventListener('mouseleave', () => {
+          if (activeNavLink) positionNavPill(activeNavLink);
+          else if (navPill) navPill.style.opacity = '0';
+        });
+      }
+
+      const sections = ['products', 'custom', 'websites', 'about']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 180;
+        let current = null;
+        for (const sec of sections) {
+          if (scrollPos >= sec.offsetTop) current = sec.id;
+        }
+        activeNavLink = current ? navLinks.find((l) => l.getAttribute('href') === `#${current}`) : null;
+        navLinks.forEach((l) => {
+          const isCurrent = l === activeNavLink;
+          l.classList.toggle('text-limebrand', isCurrent);
+          l.classList.toggle('text-white/80', !isCurrent);
+        });
+        if (activeNavLink) positionNavPill(activeNavLink);
+        else if (navPill) navPill.style.opacity = '0';
+      }
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      window.addEventListener('resize', () => {
+        if (activeNavLink) positionNavPill(activeNavLink);
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 7. GulfCheque Live Interactive Widget (EN + AR Amount-in-Words)
+      const CURRENCY_META = {
+        AED: { decimals: 2, enMajor: 'UAE Dirhams', enMinor: 'Fils', arMajor: 'درهم إماراتي', arMinor: 'فلس' },
+        SAR: { decimals: 2, enMajor: 'Saudi Riyals', enMinor: 'Halalas', arMajor: 'ريال سعودي', arMinor: 'هللة' },
+        QAR: { decimals: 2, enMajor: 'Qatari Riyals', enMinor: 'Dirhams', arMajor: 'ريال قطري', arMinor: 'درهم' },
+        KWD: { decimals: 3, enMajor: 'Kuwaiti Dinars', enMinor: 'Fils', arMajor: 'دينار كويتي', arMinor: 'فلس' },
+        BHD: { decimals: 3, enMajor: 'Bahraini Dinars', enMinor: 'Fils', arMajor: 'دينار بحريني', arMinor: 'فلس' },
+        OMR: { decimals: 3, enMajor: 'Omani Rials', enMinor: 'Baisa', arMajor: 'ريال عماني', arMinor: 'بيسة' },
+      };
+
+      const EN_ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const EN_TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+      function intToEnglish(n) {
+        if (n === 0) return 'Zero';
+        function belowThousand(num) {
+          let str = '';
+          if (num >= 100) {
+            str += EN_ONES[Math.floor(num / 100)] + ' Hundred';
+            num %= 100;
+            if (num > 0) str += ' ';
+          }
+          if (num >= 20) {
+            str += EN_TENS[Math.floor(num / 10)];
+            if (num % 10 > 0) str += '-' + EN_ONES[num % 10];
+          } else if (num > 0) {
+            str += EN_ONES[num];
+          }
+          return str;
+        }
+        const scales = ['', 'Thousand', 'Million', 'Billion'];
+        const parts = [];
+        let scaleIdx = 0;
+        while (n > 0 && scaleIdx < scales.length) {
+          const chunk = n % 1000;
+          if (chunk > 0) parts.unshift(belowThousand(chunk) + (scales[scaleIdx] ? ' ' + scales[scaleIdx] : ''));
+          n = Math.floor(n / 1000);
+          scaleIdx++;
+        }
+        return parts.join(' ');
+      }
+
+      const AR_ONES = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+      const AR_TENS = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+      const AR_HUNDREDS = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+      function intToArabic(n) {
+        if (n === 0) return 'صفر';
+        function belowThousand(num) {
+          const parts = [];
+          if (num >= 100) {
+            parts.push(AR_HUNDREDS[Math.floor(num / 100)]);
+            num %= 100;
+          }
+          if (num >= 20) {
+            const ones = num % 10;
+            const tens = Math.floor(num / 10);
+            if (ones > 0) parts.push(`${AR_ONES[ones]} و${AR_TENS[tens]}`);
+            else parts.push(AR_TENS[tens]);
+          } else if (num > 0) {
+            parts.push(AR_ONES[num]);
+          }
+          return parts.join(' و');
+        }
+        const parts = [];
+        const millions = Math.floor(n / 1000000);
+        if (millions > 0) {
+          if (millions === 1) parts.push('مليون');
+          else if (millions === 2) parts.push('مليونان');
+          else parts.push(`${belowThousand(millions)} ${millions <= 10 ? 'ملايين' : 'مليون'}`);
+          n %= 1000000;
+        }
+        const thousands = Math.floor(n / 1000);
+        if (thousands > 0) {
+          if (thousands === 1) parts.push('ألف');
+          else if (thousands === 2) parts.push('ألفان');
+          else parts.push(`${belowThousand(thousands)} ${thousands <= 10 ? 'آلاف' : 'ألف'}`);
+          n %= 1000;
+        }
+        if (n > 0) parts.push(belowThousand(n));
+        return parts.join(' و');
+      }
+
+      const chequePayeeInput = document.getElementById('cheque-payee');
+      const chequeAmountInput = document.getElementById('cheque-amount');
+      const chequeCurrencyInput = document.getElementById('cheque-currency');
+      const chequePayeeDisplay = document.getElementById('cheque-payee-display');
+      const chequeAmountDisplay = document.getElementById('cheque-amount-display');
+      const chequeWordsEn = document.getElementById('cheque-words-en');
+      const chequeWordsAr = document.getElementById('cheque-words-ar');
+      const chequeBatchBanner = document.getElementById('cheque-batch-banner');
+      const chequeBatchTotal = document.getElementById('cheque-batch-total');
+      const btnSingle = document.getElementById('cheque-mode-single');
+      const btnBatch = document.getElementById('cheque-mode-batch');
+      const chequeWordsEnWrap = document.getElementById('cheque-words-en-wrap');
+      const chequeWordsArWrap = document.getElementById('cheque-words-ar-wrap');
+      const chequeLangBtns = Array.from(document.querySelectorAll('[data-cheque-lang]'));
+      let chequeBatchMode = false;
+      let chequeLang = 'both';
+
+      function updateCheque() {
+        const cur = chequeCurrencyInput ? chequeCurrencyInput.value : 'AED';
+        const meta = CURRENCY_META[cur] || CURRENCY_META.AED;
+        const payee = (chequePayeeInput && chequePayeeInput.value.trim()) || 'Al Noor Trading';
+        let rawVal = parseFloat(chequeAmountInput ? chequeAmountInput.value : '0');
+        if (!Number.isFinite(rawVal) || rawVal < 0) rawVal = 0;
+        if (rawVal > 999999999) rawVal = 999999999;
+
+        const factor = Math.pow(10, meta.decimals);
+        const totalSub = Math.round(rawVal * factor);
+        const whole = Math.floor(totalSub / factor);
+        const frac = totalSub % factor;
+
+        if (chequePayeeDisplay) chequePayeeDisplay.textContent = payee;
+        if (chequeAmountDisplay) {
+          chequeAmountDisplay.textContent = `${cur} ${rawVal.toLocaleString('en-US', {
+            minimumFractionDigits: meta.decimals,
+            maximumFractionDigits: meta.decimals,
+          })}`;
+        }
+
+        const enMain = `${intToEnglish(whole)} ${meta.enMajor}`;
+        const enSub = frac > 0 ? ` and ${intToEnglish(frac)} ${meta.enMinor}` : '';
+        if (chequeWordsEn) chequeWordsEn.textContent = `${enMain}${enSub} Only`;
+
+        const arMain = `${intToArabic(whole)} ${meta.arMajor}`;
+        const arSub = frac > 0 ? ` و${intToArabic(frac)} ${meta.arMinor}` : '';
+        if (chequeWordsAr) chequeWordsAr.textContent = `فقط ${arMain}${arSub} لا غير`;
+
+        if (chequeWordsEnWrap) chequeWordsEnWrap.classList.toggle('hidden', chequeLang === 'ar');
+        if (chequeWordsArWrap) chequeWordsArWrap.classList.toggle('hidden', chequeLang === 'en');
+
+        if (chequeBatchBanner && chequeBatchTotal) {
+          chequeBatchBanner.classList.toggle('hidden', !chequeBatchMode);
+          const batchSum = rawVal * 3;
+          chequeBatchTotal.textContent = `Total: ${cur} ${batchSum.toLocaleString('en-US', {
+            minimumFractionDigits: meta.decimals,
+            maximumFractionDigits: meta.decimals,
+          })}`;
+        }
+      }
+
+      if (chequePayeeInput) chequePayeeInput.addEventListener('input', updateCheque);
+      if (chequeAmountInput) chequeAmountInput.addEventListener('input', updateCheque);
+      if (chequeCurrencyInput) chequeCurrencyInput.addEventListener('change', updateCheque);
+      if (btnSingle && btnBatch) {
+        btnSingle.addEventListener('click', () => {
+          chequeBatchMode = false;
+          btnSingle.className = 'px-3 py-1 rounded-full bg-limebrand text-night font-semibold transition-all';
+          btnBatch.className = 'px-3 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all';
+          chequeLangBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          chequeLang = btn.dataset.chequeLang || 'both';
+          chequeLangBtns.forEach((b) => {
+            const active = b.dataset.chequeLang === chequeLang;
+            b.className = active
+              ? 'cheque-lang-btn px-2.5 py-1 rounded-full bg-limebrand text-night font-semibold transition-all'
+              : 'cheque-lang-btn px-2.5 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all';
+          });
+          updateCheque();
+        });
+      });
+      updateCheque();
+        });
+        btnBatch.addEventListener('click', () => {
+          chequeBatchMode = true;
+          btnBatch.className = 'px-3 py-1 rounded-full bg-limebrand text-night font-semibold transition-all';
+          btnSingle.className = 'px-3 py-1 rounded-full text-white/75 hover:text-white font-medium transition-all';
+          updateCheque();
+        });
+      }
+      updateCheque();
+
+      // 8. Garage Manager Interactive Preview ("Al Waha Auto")
+      const GARAGE_DATA = {
+        jobs: [
+          { id: 'JC-1042', vehicle: 'Toyota Land Cruiser 2023', service: 'Brake pads & rotors', status: 'in_progress', label: 'In Progress' },
+          { id: 'JC-1043', vehicle: 'Nissan Patrol 2022', service: 'AC compressor service', status: 'ready', label: 'Ready' },
+          { id: 'JC-1044', vehicle: 'Lexus LX 570', service: '60k km major service', status: 'pending', label: 'Waiting Parts' },
+          { id: 'JC-1045', vehicle: 'Honda Accord 2021', service: 'Oil & filter change', status: 'ready', label: 'Ready' },
+        ],
+        vehicles: [
+          { plate: 'DXB A 48210', model: 'Toyota Land Cruiser', visits: '6 visits', last: 'Today' },
+          { plate: 'SHJ 3 19044', model: 'Nissan Patrol V8', visits: '4 visits', last: 'Yesterday' },
+          { plate: 'AUH 12 7732', model: 'Lexus LX 570', visits: '9 visits', last: 'Dec 18' },
+        ],
+        invoices: [
+          { inv: 'INV-2088', client: 'Al Waha Fleet', status: 'Paid', amount: 'AED 2,450' },
+          { inv: 'INV-2089', client: 'Walk-in Customer', status: 'Pending', amount: 'AED 890' },
+          { inv: 'INV-2090', client: 'Gulf Logistics', status: 'Paid', amount: 'AED 4,120' },
+        ],
+        inventory: [
+          { part: 'Synthetic Engine Oil 5W-30', stock: '42 units', state: 'In Stock' },
+          { part: 'Front Brake Pad Set (OEM)', stock: '5 sets', state: 'Low Stock' },
+          { part: 'Cabin Air Filter (GCC Spec)', stock: '28 units', state: 'In Stock' },
+        ],
+      };
+
+      let activeGarageTab = 'dashboard';
+      let activeJobFilter = 'all';
+      const garagePanel = document.getElementById('garage-panel');
+      const garageTabBtns = Array.from(document.querySelectorAll('[data-garage-tab]'));
+
+      function badgeClass(status) {
+        if (status === 'ready' || status === 'Paid' || status === 'In Stock') return 'bg-limebrand/20 text-limebrand border-limebrand/30';
+        if (status === 'in_progress') return 'bg-sky-400/15 text-sky-300 border-sky-400/30';
+        return 'bg-amber-400/15 text-amber-300 border-amber-400/30';
+      }
+
+      function renderGaragePanel() {
+        if (!garagePanel) return;
+
+        garageTabBtns.forEach((btn) => {
+          const isActive = btn.dataset.garageTab === activeGarageTab;
+          btn.className = isActive
+            ? 'garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition-all bg-limebrand text-night'
+            : 'garage-tab-btn text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 whitespace-nowrap transition-all text-white/70 hover:bg-white/10 hover:text-white';
+        });
+
+        if (activeGarageTab === 'dashboard') {
+          garagePanel.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-bold text-white">Workshop Overview</h4>
+                <span class="text-[11px] text-limebrand font-medium">Sample view · Al Waha Auto</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 mb-4">
+                <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3 hover:border-limebrand/50 hover:-translate-y-0.5 transition-all">
+                  <span class="text-[11px] text-white/55 block">Open Jobs</span>
+                  <span class="text-xl font-extrabold text-white mt-0.5 block">12</span>
+                </div>
+                <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3 hover:border-limebrand/50 hover:-translate-y-0.5 transition-all">
+                  <span class="text-[11px] text-white/55 block">Ready Today</span>
+                  <span class="text-xl font-extrabold text-limebrand mt-0.5 block">5</span>
+                </div>
+                <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3 hover:border-limebrand/50 hover:-translate-y-0.5 transition-all">
+                  <span class="text-[11px] text-white/55 block">Low Stock</span>
+                  <span class="text-xl font-extrabold text-amber-300 mt-0.5 block">3</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                ${GARAGE_DATA.jobs.slice(0, 3).map((j) => `
+                  <div class="workshop-row rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-semibold text-white">${j.id} · ${j.vehicle}</span>
+                      <span class="text-[11px] text-white/55 block">${j.service}</span>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border ${badgeClass(j.status)}">${j.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeGarageTab === 'jobs') {
+          const filtered = activeJobFilter === 'all'
+            ? GARAGE_DATA.jobs
+            : GARAGE_DATA.jobs.filter((j) => j.status === activeJobFilter);
+          garagePanel.innerHTML = `
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="text-sm font-bold text-white">Active Job Cards</h4>
+                <div class="flex items-center gap-1 text-[11px]">
+                  ${[
+                    { id: 'all', label: 'All' },
+                    { id: 'in_progress', label: 'In Progress' },
+                    { id: 'ready', label: 'Ready' },
+                    { id: 'pending', label: 'Waiting' },
+                  ].map((f) => `
+                    <button type="button" data-job-filter="${f.id}" class="px-2.5 py-1 rounded-full transition-colors ${activeJobFilter === f.id ? 'bg-limebrand text-night font-semibold' : 'bg-white/10 text-white/70 hover:text-white'}">${f.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="space-y-2">
+                ${filtered.map((j) => `
+                  <div class="workshop-row rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-semibold text-white">${j.id} — ${j.vehicle}</span>
+                      <span class="text-[11px] text-white/55 block">${j.service}</span>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border ${badgeClass(j.status)}">${j.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          garagePanel.querySelectorAll('[data-job-filter]').forEach((b) => {
+            b.addEventListener('click', () => {
+              activeJobFilter = b.dataset.jobFilter;
+              renderGaragePanel();
+            });
+          });
+        } else if (activeGarageTab === 'vehicles') {
+          garagePanel.innerHTML = `
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3">Registered Vehicles</h4>
+              <div class="space-y-2">
+                ${GARAGE_DATA.vehicles.map((v) => `
+                  <div class="workshop-row rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-semibold text-white">${v.model}</span>
+                      <span class="text-[11px] text-limebrand font-mono block">${v.plate}</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-xs font-medium text-white/85 block">${v.visits}</span>
+                      <span class="text-[10px] text-white/50">Last: ${v.last}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeGarageTab === 'invoices') {
+          garagePanel.innerHTML = `
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3">Recent Invoices</h4>
+              <div class="space-y-2">
+                ${GARAGE_DATA.invoices.map((i) => `
+                  <div class="workshop-row rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-semibold text-white">${i.inv} · ${i.client}</span>
+                      <span class="text-[11px] text-white/60 font-mono block">${i.amount}</span>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border ${badgeClass(i.status)}">${i.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeGarageTab === 'inventory') {
+          garagePanel.innerHTML = `
+            <div>
+              <h4 class="text-sm font-bold text-white mb-3">Spare Parts Inventory</h4>
+              <div class="space-y-2">
+                ${GARAGE_DATA.inventory.map((p) => `
+                  <div class="workshop-row rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-xs font-semibold text-white">${p.part}</span>
+                      <span class="text-[11px] text-white/55 block">${p.stock}</span>
+                    </div>
+                    <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border ${badgeClass(p.state)}">${p.state}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      garageTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGarageTab = btn.dataset.garageTab;
+          renderGaragePanel();
+        });
+      });
+      renderGaragePanel();
+
+      // 9. Interactive Contact / WhatsApp Topic Selector
+      const TOPIC_MESSAGES = {
+        gulfcheque: 'Hello Tech Nova Solutions, I would like to learn more about GulfCheque for printing GCC bank cheques.',
+        garage: 'Hello Tech Nova Solutions, I am interested in Garage Manager for our auto workshop.',
+        custom: 'Hello Tech Nova Solutions, we need custom Windows or web software for our business workflow.',
+        website: 'Hello Tech Nova Solutions, we are looking for website design or a website redesign for our company.',
+      };
+
+      const topicBtns = Array.from(document.querySelectorAll('.contact-topic-btn'));
+      const whatsappTextarea = document.getElementById('whatsapp-message');
+      const whatsappLaunchLink = document.getElementById('whatsapp-launch-link');
+      let selectedTopic = 'gulfcheque';
+
+      function syncWhatsAppLink() {
+        if (!whatsappLaunchLink || !whatsappTextarea) return;
+        const encoded = encodeURIComponent(whatsappTextarea.value.trim());
+        whatsappLaunchLink.href = `https://wa.me/918848115590?text=${encoded}`;
+      }
+
+      function setContactTopic(topic, scrollToContact) {
+        selectedTopic = TOPIC_MESSAGES[topic] ? topic : 'gulfcheque';
+        topicBtns.forEach((btn) => {
+          const isSelected = btn.dataset.topic === selectedTopic;
+          btn.className = isSelected
+            ? 'contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-limebrand/15 border-limebrand text-white hover:-translate-y-0.5'
+            : 'contact-topic-btn text-left rounded-2xl p-3.5 border transition-all bg-white/[0.03] border-white/10 text-white/80 hover:border-limebrand/40 hover:bg-white/[0.08] hover:-translate-y-0.5';
+        });
+        if (whatsappTextarea) {
+          whatsappTextarea.value = TOPIC_MESSAGES[selectedTopic];
+          syncWhatsAppLink();
+        }
+        if (scrollToContact) {
+          const contactEl = document.getElementById('contact');
+          if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      topicBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setContactTopic(btn.dataset.topic, false));
+      });
+      if (whatsappTextarea) whatsappTextarea.addEventListener('input', syncWhatsAppLink);
+      document.querySelectorAll('[data-select-contact]').forEach((btn) => {
+        btn.addEventListener('click', () => setContactTopic(btn.dataset.selectContact, true));
+      });
+      setContactTopic('gulfcheque', false);
+
+      // Copy phone number with fallback
+      const copyPhoneBtn = document.getElementById('copy-phone-btn');
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', () => {
+          const phone = '+91 88481 15590';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(phone).then(() => showToast('Phone number copied: +91 88481 15590')).catch(() => fallbackCopy(phone));
+          } else {
+            fallbackCopy(phone);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Phone number copied: +91 88481 15590');
+        } catch (err) {
+          showToast('Number: +91 88481 15590');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // 10. Trial Download Modal
+      const TRIAL_PRODUCTS = {
+        gulfcheque: {
+          title: 'GulfCheque',
+          desc: 'Print single or batch cheques for GCC banks in English and Arabic on any office printer. Pay once per computer, with no yearly renewal.',
+          installer: 'GulfCheque-Setup-1.0.exe',
+          url: 'https://technovasolutions.online/gulfcheque/',
+          topic: 'gulfcheque',
+        },
+        garage: {
+          title: 'Garage Manager',
+          desc: 'Manage job cards, vehicles, appointments, spare parts, invoices, and accounts from one screen on Windows 10 and 11.',
+          installer: 'Garage-Manager-Setup-1.3.0.exe',
+          url: 'https://technovasolutions.online/garage-manager/',
+          topic: 'garage',
+        },
+      };
+
+      const trialModal = document.getElementById('trial-modal');
+      const closeModalBtn = document.getElementById('close-trial-modal');
+      const modalTitle = document.getElementById('modal-product-title');
+      const modalDesc = document.getElementById('modal-product-desc');
+      const modalInstaller = document.getElementById('modal-installer-name');
+      const modalOfficialLink = document.getElementById('modal-official-link');
+      const modalAskWhatsapp = document.getElementById('modal-ask-whatsapp');
+      let currentModalTopic = 'gulfcheque';
+
+      function openTrialModal(key) {
+        const prod = TRIAL_PRODUCTS[key];
+        if (!prod || !trialModal) return;
+        currentModalTopic = prod.topic;
+        if (modalTitle) modalTitle.textContent = prod.title;
+        if (modalDesc) modalDesc.textContent = prod.desc;
+        if (modalInstaller) modalInstaller.textContent = prod.installer;
+        if (modalOfficialLink) modalOfficialLink.href = prod.url;
+        trialModal.classList.remove('hidden');
+      }
+
+      function closeTrialModal() {
+        if (trialModal) trialModal.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-open-trial]').forEach((btn) => {
+        btn.addEventListener('click', () => openTrialModal(btn.dataset.openTrial));
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeTrialModal);
+      if (trialModal) {
+        trialModal.addEventListener('click', (e) => {
+          if (e.target === trialModal) closeTrialModal();
+        });
+      }
+      if (modalAskWhatsapp) {
+        modalAskWhatsapp.addEventListener('click', () => {
+          closeTrialModal();
+          setContactTopic(currentModalTopic, true);
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeTrialModal();
+      });
+    })();
+  </script>
 </body>
 </html>
